@@ -72,8 +72,13 @@ export default async function ConversationPage({ params, searchParams }: { param
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                   <UserLink id={m.userId} username={m.username} group={groups.get(m.groupId ?? 0)} />
-                  <span className="muted text-xs">
+                  <span className="muted flex items-center gap-2 text-xs">
                     <Time ts={m.createdAt} />
+                    {!mine && (
+                      <Link className="hover:underline" href={`/report?type=pm&id=${m.id}`}>
+                        ⚑ Report
+                      </Link>
+                    )}
                   </span>
                 </div>
                 {blocked ? (

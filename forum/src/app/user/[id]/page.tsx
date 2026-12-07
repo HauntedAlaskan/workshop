@@ -86,6 +86,11 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 Send credits
               </Link>
             )}
+            {viewer.user && !isMe && (
+              <Link className="btn" href={`/report?type=user&id=${user.id}`}>
+                ⚑ Report
+              </Link>
+            )}
             {staff && !isMe && (
               <Link className="btn" href={`/mod/users/${user.id}`}>
                 Moderate

@@ -4,6 +4,7 @@ import type { Ctx } from "../ctx";
 import { prunePresence } from "./activity";
 import { expireSecondaryGroups } from "./upgrades";
 import { runDigests } from "./digest";
+import { runDisciplineMaintenance } from "./discipline";
 import { pruneNotifications } from "./notify";
 import { pruneOrphanAttachments } from "./uploads";
 
@@ -14,6 +15,7 @@ export async function runHourly(ctx: Ctx) {
     ["email_tokens", () => ctx.db.delete(emailTokens).where(lt(emailTokens.expiresAt, ctx.now() - 7 * 86400_000)).run()],
     ["presence", () => prunePresence(ctx)],
     ["secondary_groups", () => expireSecondaryGroups(ctx)],
+    ["discipline", () => runDisciplineMaintenance(ctx)],
   ];
   for (const [name, fn] of steps) {
     try {
