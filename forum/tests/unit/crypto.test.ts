@@ -4,11 +4,11 @@ import { base32Decode, base32Encode, generateBackupCodes, hotp, totp, verifyTotp
 import { issueCsrfToken, verifyCsrfToken } from "@/server/csrf";
 
 describe("password hashing", () => {
-  it("uses PBKDF2-SHA256 with >= 600k iterations and a per-user salt", async () => {
+  it("uses PBKDF2-SHA256 at the Workers maximum of 100k iterations and a per-user salt", async () => {
     const a = await hashPassword("hunter2hunter2");
     const b = await hashPassword("hunter2hunter2");
     expect(a.startsWith(`pbkdf2_sha256$${PBKDF2_ITERATIONS}$`)).toBe(true);
-    expect(PBKDF2_ITERATIONS).toBeGreaterThanOrEqual(600_000);
+    expect(PBKDF2_ITERATIONS).toBe(100_000);
     expect(a).not.toEqual(b); // different salts
     expect(await verifyPassword("hunter2hunter2", a)).toBe(true);
     expect(await verifyPassword("hunter2hunter3", a)).toBe(false);
@@ -16,6 +16,10 @@ describe("password hashing", () => {
   it("flags weak hashes for rehash and rejects malformed hashes", async () => {
     expect(needsRehash(await hashPassword("x", 1000))).toBe(true);
     expect(await verifyPassword("x", "md5$abc")).toBe(false);
+  });
+  it("rejects hashes above the Workers iteration cap instead of throwing", async () => {
+    const tooStrong = (await hashPassword("x", 1000)).replace("$1000$", "$600000$");
+    await expect(verifyPassword("x", tooStrong)).resolves.toBe(false);
   });
   it("safeEqual", () => {
     expect(safeEqual("abc", "abc")).toBe(true);

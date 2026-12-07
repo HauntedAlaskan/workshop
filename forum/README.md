@@ -12,7 +12,7 @@ A full-featured, MyBB-style community forum that runs entirely on Cloudflare:
 
 - **Accounts**
   - Registration with email verification.
-  - PBKDF2-SHA256 password hashing at 600,000 iterations.
+  - PBKDF2-SHA256 password hashing at 100,000 iterations, the maximum the Workers runtime allows.
   - Password reset.
   - TOTP two-factor authentication with backup codes.
   - Email and password change, and account deletion.
@@ -72,7 +72,7 @@ The seed creates these groups: Administrators, Moderators, Members, Banned, Awai
 ## Requirements
 
 - Node.js 22.18 or newer. The seed and E2E scripts run TypeScript directly.
-- A Cloudflare account on the **Workers Paid** plan. Password hashing uses PBKDF2 at 600k iterations, which needs more CPU time than the free plan's 10 ms limit. The paid plan is also required for Email Service and gives Durable Objects headroom.
+- A Cloudflare account on the **Workers Paid** plan. Password hashing (PBKDF2, 100k iterations) needs more CPU time than the free plan's 10 ms limit. The paid plan is also required for Email Service and gives Durable Objects headroom.
 - A domain on Cloudflare with **Email Service** sending enabled. Without it, email is only available in development.
 
 ## Local development

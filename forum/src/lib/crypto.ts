@@ -1,6 +1,13 @@
 /** WebCrypto helpers shared by the Next.js app, the custom worker entry and Durable Objects. */
 
-export const PBKDF2_ITERATIONS = 600_000;
+/**
+ * PBKDF2-SHA256 work factor. Cloudflare Workers' WebCrypto refuses more than 100,000 iterations
+ * ("Pbkdf2 failed: iteration counts above 100000 are not supported"), so this is the strongest
+ * PBKDF2 setting the runtime allows. Hashes record their own count, so it can be raised later.
+ */
+export const PBKDF2_ITERATIONS = 100_000;
+/** Highest iteration count the Workers runtime will compute. */
+export const PBKDF2_MAX_ITERATIONS = 100_000;
 const enc = new TextEncoder();
 
 export function bytesToB64url(bytes: Uint8Array): string {
@@ -67,7 +74,8 @@ export async function verifyPassword(password: string, stored: string): Promise<
   const parts = stored.split("$");
   if (parts.length !== 4 || parts[0] !== "pbkdf2_sha256") return false;
   const iterations = Number(parts[1]);
-  if (!Number.isInteger(iterations) || iterations < 1) return false;
+  // Hashes above the runtime cap cannot be checked on Workers; the owner must reset the password.
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > PBKDF2_MAX_ITERATIONS) return false;
   const hash = await pbkdf2(password, b64urlToBytes(parts[2]), iterations);
   return safeEqual(bytesToB64url(hash), parts[3]);
 }

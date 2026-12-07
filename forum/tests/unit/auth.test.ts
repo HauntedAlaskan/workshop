@@ -70,7 +70,7 @@ describe("login & sessions", () => {
     const rows = await ctx.db.select().from(sessions).all();
     expect(rows.some((s) => s.id === r1.token)).toBe(false);
     // Weak legacy hash was upgraded on login.
-    expect((await reload(ctx, u.id)).passwordHash.startsWith("pbkdf2_sha256$600000$")).toBe(true);
+    expect((await reload(ctx, u.id)).passwordHash.startsWith("pbkdf2_sha256$100000$")).toBe(true);
   });
 
   it("rejects wrong passwords and locks the account after repeated failures", async () => {
