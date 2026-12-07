@@ -91,6 +91,16 @@ Expired mutes and bans are cleared automatically every hour, so a ban can last u
 [*]Only admins can take action against other moderators. If a moderator is the problem, tell an admin.
 [/list]
 
+[size=5][b]Child sexual abuse material (Report CSAM)[/b][/size]
+If a post contains sexual images or videos of anyone who appears to be under 18, or links to them, don't delete it. Click [b]Report CSAM[/b] in the post's moderator tools, or on the report in [b]Reports[/b].
+[list]
+[*]On the next page, describe what you saw in words, without links, tick the confirmation box and click [b]Escalate and hide[/b].
+[*]The post disappears for everyone, moderators included, and its files are locked away as evidence. If it's the first post, the whole thread is hidden.
+[*]The poster is banned and logged out. Untick the box if you'd rather an admin decide.
+[*]The admins are alerted and file the report with NCMEC. There's nothing more you need to do.
+[/list]
+[b]Never[/b] download, screenshot, copy or share the material, even with other staff, and never tell the poster or anyone else about the report. Use this button only for this purpose. Adult content, gore and everything else go through the normal tools.
+
 [size=5][b]Logs, IP lookup and what admins handle[/b][/size]
 Everything you do is logged, so act as if every other staff member will read it, because they can.
 
@@ -132,6 +142,7 @@ Members trust the board when moderation is fair, consistent and boring. These ru
 [*][b]Heated thread that keeps going downhill:[/b] lock it and post a short note saying why.
 [*][b]First minor rule break:[/b] quiet word by PM, or a 1-point warning.
 [*][b]Repeated or serious rule break:[/b] a warning with more points, or a mute.
+[*][b]Sexual content involving anyone who appears under 18:[/b] click Report CSAM. Don't delete it or share it.
 [*][b]Harassment, threats or illegal content:[/b] delete it, ban the account and tell an admin.
 [*][b]Suspected ban evasion:[/b] send both usernames to an admin for an IP lookup.
 [*][b]You made a mistake:[/b] restore, revoke or lift it, and note why.

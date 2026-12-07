@@ -8,6 +8,7 @@ import { idSchema } from "@/lib/validation";
 import * as Mod from "@/server/services/moderation";
 import * as D from "@/server/services/discipline";
 import * as R from "@/server/services/reports";
+import * as N from "@/server/services/ncmec";
 
 const ids = (form: FormData, key: string) => form.getAll(key).map(Number).filter((n) => Number.isInteger(n) && n > 0);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -161,5 +162,16 @@ export async function liftBanAction(_: FormState, form: FormData): Promise<FormS
   return action(form, async ({ ctx, viewer }) => {
     await D.liftBan(ctx, viewer, idSchema.parse(str(form, "userId")));
     return { ok: true, message: "Ban lifted." };
+  });
+}
+
+/* ─────────────── Child safety (NCMEC) ─────────────── */
+
+export async function ncmecFlagAction(_: FormState, form: FormData): Promise<FormState> {
+  return action(form, async ({ ctx, viewer }) => {
+    if (form.get("confirm") !== "on") throw new AppError("Tick the confirmation box to escalate this post.");
+    const r = await N.flagPost(ctx, viewer, await getForumAccess(), idSchema.parse(str(form, "postId")), { notes: str(form, "notes"), ban: form.get("ban") === "on" });
+    const ban = r.banned ? " The poster has been banned and logged out." : r.banNote ? ` ${r.banNote}` : "";
+    return { ok: true, message: `Escalated as case #${r.caseId}. The post is hidden and the admins have been alerted.${ban}` };
   });
 }

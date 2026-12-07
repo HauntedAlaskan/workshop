@@ -48,6 +48,7 @@ A full-featured, MyBB-style community forum that runs entirely on Cloudflare:
   - Delete, restore and purge.
   - Warnings with automatic mute or ban levels, mutes and bans.
   - IP lookup and moderation log.
+  - **Report CSAM** button that escalates apparent child sexual abuse material for an NCMEC CyberTipline report (see [Child safety reporting](#child-safety-reporting-ncmec)).
 - **Administration (Admin CP)**
   - Dashboard.
   - Forum structure and the permission matrix, prefixes.
@@ -236,6 +237,30 @@ Two things fail closed in production when their secrets are missing:
 
 - **Turnstile:** without the secret, protected forms are rejected.
 - **Email:** without the email secrets, registration cannot send verification mail.
+
+## Child safety reporting (NCMEC)
+
+In the US, a service that learns of apparent child sexual abuse material (CSAM) must report it to the NCMEC CyberTipline and preserve it for one year after the report (18 U.S.C. § 2258A). The forum handles everything except the report itself.
+
+**Moderators.** Every post shows a **Report CSAM** button in its moderator tools, and so does each reported post in the Mod CP report queue. It opens a confirmation page that shows no content. Escalating:
+
+- Sets the post to `held` status, or the whole thread if it's the opening post. Held content is hidden from everyone, staff included, and every moderation tool skips it.
+- Moves its uploaded files to the private `preserved/ncmec/` prefix in R2, which `/files` never serves, and records each file's SHA-256.
+- Saves a snapshot of the post, the account (username, email, registration IP), the account's last 200 IP events and any links in the post.
+- Bans and logs out the poster unless the moderator unticks that box. The ban reason doesn't mention the report. Moderators can't ban other staff, so in that case the post is still held and an admin decides.
+- Closes any open reports on the post, then emails and notifies every admin.
+
+**Admins.** Cases are under **Admin CP → Child safety (NCMEC)**. Each case page is laid out to match the CyberTipline form: incident, reported person, files and a summary to paste into the report. To file:
+
+1. File the report at <https://report.cybertip.org/>. Download the preserved files from the case page if the form asks for them. Downloads work only while the case is open, and each one is written to the audit log.
+2. Enter the CyberTip report number on the case. This starts the 365-day preservation period.
+3. Once the period ends, **Destroy material** deletes the files and the post. The case record, with the report number, is kept.
+
+If a post was escalated by mistake, **Decline case** turns it back into an ordinary soft-deleted post with its files restored. Any ban stays until someone lifts it.
+
+Only admins see cases. Every action is in the audit log under `ncmec.*`, and these entries are kept out of the moderators' mod log.
+
+**Automated reporting.** Reports can also be submitted through NCMEC's CyberTipline Reporting API, but only by providers NCMEC has registered. To register, contact NCMEC's ESP team (see <https://www.missingkids.org/gethelpnow/cybertipline>). Once you have API credentials, ask for the case flow to submit automatically. Until then, reports are filed through the web form as described above.
 
 ## Payments
 

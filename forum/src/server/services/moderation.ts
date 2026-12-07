@@ -1,7 +1,8 @@
-import { and, asc, desc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, ne, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { attachments, posts, threadReads, threadSubscriptions, threads, users, type Post, type Thread } from "@/db/schema";
 import { threadTitleSchema } from "@/lib/validation";
+import { HELD } from "@/lib/constants";
 import type { ForumAccess } from "@/lib/permissions";
 import { AppError, ForbiddenError, NotFoundError, type Ctx } from "../ctx";
 import type { Viewer } from "../session";
@@ -34,7 +35,8 @@ const idList = z.array(z.coerce.number().int().positive()).min(1, "Select at lea
 async function loadThreads(ctx: Ctx, access: ForumAccess, ids: number[]) {
   const rows = await ctx.db.select().from(threads).where(inArray(threads.id, idList.parse(ids)));
   // Staff must still be able to see the forum (e.g. a moderator without access to an admin-only forum).
-  return rows.filter((t) => access.get(t.forumId).canView);
+  // Held threads (escalated to NCMEC) are frozen as evidence: no moderation tool may touch them.
+  return rows.filter((t) => t.status !== HELD && access.get(t.forumId).canView);
 }
 
 async function recountAll(ctx: Ctx, threadIds: number[], forumIds: number[], userIds: number[]) {
@@ -202,7 +204,7 @@ export async function restoreThreads(ctx: Ctx, viewer: Viewer, access: ForumAcce
 
 async function loadPosts(ctx: Ctx, access: ForumAccess, ids: number[]) {
   const rows = await ctx.db.select({ post: posts, thread: threads }).from(posts).innerJoin(threads, eq(threads.id, posts.threadId)).where(inArray(posts.id, idList.parse(ids)));
-  return rows.filter((r) => access.get(r.thread.forumId).canView);
+  return rows.filter((r) => r.post.status !== HELD && r.thread.status !== HELD && access.get(r.thread.forumId).canView);
 }
 
 export async function softDeletePosts(ctx: Ctx, viewer: Viewer, access: ForumAccess, postIds: number[], reason = "") {
@@ -325,7 +327,7 @@ export async function mergeCandidates(ctx: Ctx, thread: Thread) {
   return ctx.db
     .select({ id: threads.id, title: threads.title })
     .from(threads)
-    .where(and(eq(threads.forumId, thread.forumId), ne(threads.id, thread.id), ne(threads.status, "deleted")))
+    .where(and(eq(threads.forumId, thread.forumId), ne(threads.id, thread.id), notInArray(threads.status, ["deleted", HELD])))
     .orderBy(desc(threads.lastPostAt))
     .limit(50);
 }

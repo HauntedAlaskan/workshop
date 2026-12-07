@@ -1,4 +1,5 @@
-import { and, asc, count, desc, eq, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
+import { HELD } from "@/lib/constants";
 import { z } from "zod";
 import {
   attachments,
@@ -265,7 +266,9 @@ export async function loadPostContext(ctx: Ctx, postId: number) {
     .innerJoin(threads, eq(threads.id, posts.threadId))
     .where(eq(posts.id, postId))
     .get();
-  return row ?? null;
+  // Content escalated to NCMEC is out of reach of every tool, staff included.
+  if (!row || row.post.status === HELD || row.thread.status === HELD) return null;
+  return row;
 }
 
 export function canEditPost(ctx: Ctx, viewer: Viewer, access: ForumAccess, post: Post, thread: Thread, settings: SiteSettings) {
@@ -429,13 +432,13 @@ export async function getThreadView(ctx: Ctx, viewer: Viewer, access: ForumAcces
   const settings = await getSettings(ctx);
   const thread = await ctx.db.select().from(threads).where(eq(threads.id, threadId)).get();
   const staff = isStaff(viewer);
-  if (!thread || !access.get(thread.forumId).canView) throw new NotFoundError("Thread not found.");
+  if (!thread || thread.status === HELD || !access.get(thread.forumId).canView) throw new NotFoundError("Thread not found.");
   if (!access.get(thread.forumId).canRead) throw new ForbiddenError("You do not have permission to read this forum.");
   if (thread.status === "deleted" && !staff) throw new NotFoundError("Thread not found.");
   if (thread.status === "pending" && !staff && thread.userId !== viewer.user?.id) throw new NotFoundError("Thread not found.");
 
   const statusCond = staff
-    ? undefined
+    ? ne(posts.status, HELD)
     : viewer.user
       ? or(eq(posts.status, "visible"), and(eq(posts.status, "pending"), eq(posts.userId, viewer.user.id)))
       : eq(posts.status, "visible");
@@ -560,7 +563,7 @@ export async function locatePost(ctx: Ctx, viewer: Viewer, access: ForumAccess, 
   if (!staff && row.post.status !== "visible" && row.post.userId !== viewer.user?.id) return null;
   if (!staff && row.thread.status === "deleted") return null;
   const settings = await getSettings(ctx);
-  const statusCond = staff ? undefined : eq(posts.status, "visible");
+  const statusCond = staff ? ne(posts.status, HELD) : eq(posts.status, "visible");
   const before = await ctx.db
     .select({ c: count() })
     .from(posts)
@@ -655,7 +658,7 @@ export async function toggleReaction(ctx: Ctx, viewer: Viewer, access: ForumAcce
 export async function listForumThreads(ctx: Ctx, viewer: Viewer, forumId: number, page: number, perPage: number) {
   const staff = isStaff(viewer);
   const statusCond = staff
-    ? ne(threads.status, "deleted")
+    ? notInArray(threads.status, ["deleted", HELD])
     : viewer.user
       ? or(eq(threads.status, "visible"), and(eq(threads.status, "pending"), eq(threads.userId, viewer.user.id)))
       : eq(threads.status, "visible");

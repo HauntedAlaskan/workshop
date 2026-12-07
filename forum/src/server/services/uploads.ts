@@ -1,5 +1,6 @@
 import { and, eq, isNull, lt } from "drizzle-orm";
 import { attachments, posts, threads } from "@/db/schema";
+import { HELD } from "@/lib/constants";
 import { randomToken } from "@/lib/crypto";
 import type { ForumAccess } from "@/lib/permissions";
 import { AppError, ForbiddenError, NotFoundError, type Ctx } from "../ctx";
@@ -97,6 +98,7 @@ export async function authorizeFile(ctx: Ctx, viewer: Viewer, access: ForumAcces
     .where(eq(posts.id, att.postId))
     .get();
   if (!row || !access.get(row.thread.forumId).canRead) throw new NotFoundError();
+  if (row.post.status === HELD || row.thread.status === HELD) throw new NotFoundError(); // escalated to NCMEC
   const visible = row.post.status === "visible" && row.thread.status === "visible";
   if (!visible && !own && !isStaff(viewer)) throw new NotFoundError();
   return { attachment: att };

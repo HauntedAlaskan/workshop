@@ -26,6 +26,9 @@ export function PostModTools({ csrf, postId, status, authorId }: { csrf: string;
       <Link className="btn btn-sm" href={`/mod/users/${authorId}?post=${postId}`}>
         ⚠ Warn
       </Link>
+      <Link className="btn btn-sm text-red-500" href={`/mod/ncmec/${postId}`} title="Escalate apparent child sexual abuse material to NCMEC">
+        Report CSAM
+      </Link>
     </span>
   );
 }

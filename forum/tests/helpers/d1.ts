@@ -115,14 +115,15 @@ export class FakeKV {
 }
 
 export class FakeR2 {
-  objects = new Map<string, { body: Uint8Array; httpMetadata?: unknown }>();
-  async put(key: string, body: ArrayBuffer | Uint8Array, opts?: { httpMetadata?: unknown }) {
-    this.objects.set(key, { body: new Uint8Array(body as ArrayBuffer), httpMetadata: opts?.httpMetadata });
+  objects = new Map<string, { body: Uint8Array; httpMetadata?: unknown; customMetadata?: Record<string, string> }>();
+  async put(key: string, body: ArrayBuffer | Uint8Array, opts?: { httpMetadata?: unknown; customMetadata?: Record<string, string> }) {
+    this.objects.set(key, { body: new Uint8Array(body as ArrayBuffer).slice(), httpMetadata: opts?.httpMetadata, customMetadata: opts?.customMetadata });
     return {};
   }
   async get(key: string) {
     const o = this.objects.get(key);
-    return o ? { body: o.body, httpMetadata: o.httpMetadata, writeHttpMetadata() {} } : null;
+    if (!o) return null;
+    return { body: o.body, httpMetadata: o.httpMetadata, customMetadata: o.customMetadata ?? {}, writeHttpMetadata() {}, arrayBuffer: async () => o.body.slice().buffer };
   }
   async delete(key: string | string[]) {
     for (const k of Array.isArray(key) ? key : [key]) this.objects.delete(k);

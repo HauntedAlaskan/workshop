@@ -85,6 +85,11 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                     </SubmitButton>
                   </ActionForm>
                 )}
+                {report.targetType === "post" && target.status && target.status !== "held" && (
+                  <Link className="btn btn-sm text-red-500" href={`/mod/ncmec/${report.targetId}`}>
+                    Report CSAM
+                  </Link>
+                )}
                 {target.ownerId && (
                   <Link className="btn btn-sm" href={`/mod/users/${target.ownerId}${report.targetType === "post" ? `?post=${report.targetId}` : ""}`}>
                     Warn / ban author

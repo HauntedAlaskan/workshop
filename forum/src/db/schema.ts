@@ -573,6 +573,38 @@ export const bans = sqliteTable(
   (t) => [index("bans_user_idx").on(t.userId)],
 );
 
+/**
+ * Child-safety escalations. A moderator flags a post as apparent child sexual abuse material:
+ * the post is put on hold (hidden from everyone, staff included), its files are moved to a
+ * preserved R2 prefix, and a snapshot of what the CyberTipline asks for is kept here until an
+ * admin files the report with NCMEC and records the CyberTip report number.
+ */
+export const ncmecCases = sqliteTable(
+  "ncmec_cases",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    postId: integer("post_id").notNull(), // no FK: the case must outlive the post
+    threadId: integer("thread_id").notNull(),
+    subjectUserId: integer("subject_user_id").notNull(),
+    flaggedBy: integer("flagged_by").notNull(),
+    flaggedAt: ts("flagged_at").notNull(),
+    modNotes: text("mod_notes").notNull().default(""),
+    status: text("status").notNull().default("pending"), // pending | filed | declined | destroyed
+    banApplied: bool("ban_applied").notNull().default(false),
+    previousPostStatus: text("previous_post_status").notNull(),
+    previousThreadStatus: text("previous_thread_status"), // set when the whole thread was held
+    evidence: text("evidence").notNull(), // JSON snapshot, see services/ncmec.ts
+    cybertipReportId: text("cybertip_report_id"),
+    filedAt: ts("filed_at"),
+    filedBy: integer("filed_by"),
+    preserveUntil: ts("preserve_until"),
+    declineReason: text("decline_reason").notNull().default(""),
+    handledBy: integer("handled_by"),
+    handledAt: ts("handled_at"),
+  },
+  (t) => [index("ncmec_cases_status_idx").on(t.status, t.flaggedAt), index("ncmec_cases_post_idx").on(t.postId)],
+);
+
 export const auditLog = sqliteTable(
   "audit_log",
   {
@@ -626,3 +658,4 @@ export type Rank = typeof ranks.$inferSelect;
 export type ThreadPrefix = typeof threadPrefixes.$inferSelect;
 export type WarningLevel = typeof warningLevels.$inferSelect;
 export type WordFilter = typeof wordFilters.$inferSelect;
+export type NcmecCase = typeof ncmecCases.$inferSelect;

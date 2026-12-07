@@ -16,6 +16,7 @@ const LINKS: [string, string][] = [
   ["/admin/warnings", "Warning levels"],
   ["/admin/filters", "Word filters"],
   ["/admin/email", "Email templates"],
+  ["/admin/ncmec", "Child safety (NCMEC)"],
   ["/admin/audit", "Audit log"],
 ];
 

@@ -8,6 +8,9 @@ export const GROUP = {
   GUEST: 6,
 } as const;
 
+/** Post/thread status for content escalated to NCMEC: hidden from everyone, staff included. */
+export const HELD = "held";
+
 export const REACTIONS = {
   like: "👍",
   love: "❤️",

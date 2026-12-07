@@ -11,6 +11,7 @@ import * as U from "@/server/services/admin-users";
 import * as C from "@/server/services/admin-config";
 import { grantAward, revokeAward } from "@/server/services/profile";
 import { adminAdjustCredits } from "@/server/services/credits";
+import * as N from "@/server/services/ncmec";
 
 const optId = (form: FormData, key = "id") => (str(form, key) ? idSchema.parse(str(form, key)) : null);
 const checked = (form: FormData, key: string) => form.get(key) === "on";
@@ -239,5 +240,28 @@ export async function saveTemplateAction(_: FormState, form: FormData): Promise<
     }
     await C.saveTemplate(ctx, viewer, key, data);
     return { ok: true, message: "Template saved." };
+  });
+}
+
+/* ─────────────── Child safety (NCMEC) ─────────────── */
+
+export async function ncmecFiledAction(_: FormState, form: FormData): Promise<FormState> {
+  return action(form, async ({ ctx, viewer }) => {
+    await N.markFiled(ctx, viewer, idSchema.parse(str(form, "caseId")), { reportId: str(form, "reportId") });
+    return { ok: true, message: "Report number recorded. The evidence will be preserved for one year." };
+  });
+}
+
+export async function ncmecDeclineAction(_: FormState, form: FormData): Promise<FormState> {
+  return action(form, async ({ ctx, viewer }) => {
+    await N.declineCase(ctx, viewer, idSchema.parse(str(form, "caseId")), { reason: str(form, "reason") });
+    return { ok: true, message: "Case declined. The post is now an ordinary deleted post that moderators can review." };
+  });
+}
+
+export async function ncmecDestroyAction(_: FormState, form: FormData): Promise<FormState> {
+  return action(form, async ({ ctx, viewer }) => {
+    await N.destroyEvidence(ctx, viewer, idSchema.parse(str(form, "caseId")));
+    return { ok: true, message: "Preserved material destroyed. The case record is kept." };
   });
 }
