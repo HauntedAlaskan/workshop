@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emberboard",
+  // Custom entry: wraps the OpenNext handler with security headers, CSRF origin checks,
+  // WebSocket routing to Durable Objects and the cron (scheduled) handler.
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "emberboard" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "emberboard",
+      // Replace with the id printed by `wrangler d1 create emberboard`
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle/migrations"
+    }
+  ],
+  "r2_buckets": [
+    // Avatars, banners, award/badge images and post attachments
+    { "binding": "UPLOADS", "bucket_name": "emberboard-uploads" }
+  ],
+  "kv_namespaces": [
+    // Rate-limit counters and cached site settings.
+    // Replace with the id printed by `wrangler kv namespace create KV`
+    { "binding": "KV", "id": "00000000000000000000000000000000" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "SHOUTBOX", "class_name": "ShoutboxRoom" },
+      { "name": "NOTIFY", "class_name": "NotificationHub" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ShoutboxRoom", "NotificationHub"] }
+  ],
+  "triggers": {
+    // Hourly: expire warnings/bans/upgrades, prune sessions. Daily digest at 07:00 UTC.
+    "crons": ["17 * * * *", "0 7 * * *"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}

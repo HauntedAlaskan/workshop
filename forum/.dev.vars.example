@@ -1,0 +1,40 @@
+# Copy to .dev.vars for local development (`wrangler dev`, `npm run preview`, `next dev`).
+# In production set each secret with: npx wrangler secret put <NAME>
+# Plain (non-secret) values may instead go in wrangler.jsonc "vars".
+
+# "development" enables the /dev/mail mailbox, skips Turnstile when no secret is set, and
+# stores outgoing email in D1 when email credentials are missing. Use "production" when deployed
+# (wrangler.jsonc already sets ENVIRONMENT=production; .dev.vars overrides it locally).
+ENVIRONMENT=development
+
+# Public base URL of the forum, no trailing slash. Used for links in emails and the
+# same-origin (CSRF) check. https:// switches cookies to Secure + __Host- prefix and enables HSTS.
+SITE_URL=http://localhost:8787
+
+# Secret for HMAC-ing session tokens and signing CSRF tokens. At least 32 random characters.
+# Generate with: openssl rand -base64 48
+SESSION_SECRET=replace-with-at-least-32-random-characters
+
+# Cloudflare account id (dashboard → Workers & Pages → right sidebar). Used for the Email Service REST API.
+CLOUDFLARE_ACCOUNT_ID=
+
+# API token with the "Email Sending: Edit" permission, sent as `Authorization: Bearer <token>` to
+# POST https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/email/sending/send
+EMAIL_API_TOKEN=
+
+# Sender address on a domain onboarded to Cloudflare Email Service, e.g. no-reply@forum.example.com
+EMAIL_FROM=
+# Optional display name for the sender, e.g. "Emberboard"
+EMAIL_FROM_NAME=
+
+# Cloudflare Turnstile widget keys (dashboard → Turnstile → Add widget).
+# The site key is public (rendered in pages); the secret key is used for server-side verification.
+# Testing keys that always pass: site 1x00000000000000000000AA / secret 1x0000000000000000000000000000000AA
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
+# First administrator account, created by `npm run seed:local` / `npm run seed:remote`.
+# Only read by the seed script; you can remove them after seeding.
+ADMIN_USERNAME=admin
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=change-me-to-a-long-password
