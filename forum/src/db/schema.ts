@@ -623,3 +623,6 @@ export type Post = typeof posts.$inferSelect;
 export type Upgrade = typeof upgrades.$inferSelect;
 export type Award = typeof awards.$inferSelect;
 export type Rank = typeof ranks.$inferSelect;
+export type ThreadPrefix = typeof threadPrefixes.$inferSelect;
+export type WarningLevel = typeof warningLevels.$inferSelect;
+export type WordFilter = typeof wordFilters.$inferSelect;

@@ -1,3 +1,4 @@
+import { renderBBCode } from "@/lib/bbcode";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
@@ -92,9 +93,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <div className="mx-auto max-w-6xl px-3">
           {settings.announcementEnabled && settings.announcementText && (
-            <div role="note" className={`mt-3 rounded-md border px-4 py-2 text-sm ${bannerColors[settings.announcementStyle]}`}>
-              {settings.announcementText}
-            </div>
+            <div
+              role="note"
+              className={`bbcode mt-3 rounded-md border px-4 py-2 text-sm ${bannerColors[settings.announcementStyle]}`}
+              dangerouslySetInnerHTML={{ __html: renderBBCode(settings.announcementText, { canSeeHidden: false, disallow: ["hide", "quote", "code", "spoiler", "list", "img"] }) }}
+            />
           )}
           {viewer.ban && (
             <div role="alert" className="mt-3 rounded-md border border-red-500/50 bg-red-500/10 px-4 py-3 text-sm">
