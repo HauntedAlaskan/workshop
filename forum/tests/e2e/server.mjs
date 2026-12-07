@@ -9,7 +9,9 @@ import { existsSync, rmSync, writeFileSync } from "node:fs";
 
 const PERSIST = ".wrangler/e2e";
 const PORT = process.env.E2E_PORT ?? "8788";
-const run = (args) => execFileSync("npx", args, { stdio: "inherit" });
+// On Windows npx is a .cmd shim, which Node only runs through a shell.
+const shell = process.platform === "win32";
+const run = (args) => execFileSync("npx", args, { stdio: "inherit", shell });
 
 if (!existsSync(".open-next/worker.js") || process.env.E2E_BUILD === "1") run(["opennextjs-cloudflare", "build"]);
 
@@ -41,7 +43,7 @@ const vars = {
 const child = spawn(
   "npx",
   ["wrangler", "dev", "--port", PORT, "--persist-to", PERSIST, ...Object.entries(vars).flatMap(([k, v]) => ["--var", `${k}:${v}`])],
-  { stdio: "inherit" },
+  { stdio: "inherit", shell },
 );
 for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => child.kill(sig));
 child.on("exit", (code) => process.exit(code ?? 0));

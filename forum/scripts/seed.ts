@@ -54,5 +54,6 @@ if (username && email && password) {
 const file = "scripts/.seed.sql";
 writeFileSync(file, buildSeedSql(admin));
 console.log(`Wrote ${file}; applying with wrangler (${mode})...`);
-execFileSync("npx", ["wrangler", "d1", "execute", "DB", mode, `--file=${file}`, "--yes"], { stdio: "inherit" });
+// On Windows npx is a .cmd shim, which Node only runs through a shell. The arguments are fixed strings.
+execFileSync("npx", ["wrangler", "d1", "execute", "DB", mode, `--file=${file}`, "--yes"], { stdio: "inherit", shell: process.platform === "win32" });
 console.log("Seed complete.");
