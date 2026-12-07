@@ -56,7 +56,7 @@ export const settingsSchema = z.object({
 export type SiteSettings = z.infer<typeof settingsSchema>;
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  siteName: "Emberboard",
+  siteName: "Haunted Forum",
   siteDescription: "A community forum.",
   logoUrl: "",
   accentColor: "#f97316",

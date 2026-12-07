@@ -24,7 +24,7 @@ EMAIL_API_TOKEN=
 
 # Sender address on a domain onboarded to Cloudflare Email Service, e.g. no-reply@forum.example.com
 EMAIL_FROM=
-# Optional display name for the sender, e.g. "Emberboard"
+# Optional display name for the sender, e.g. "Haunted Forum"
 EMAIL_FROM_NAME=
 
 # Cloudflare Turnstile widget keys (dashboard → Turnstile → Add widget).

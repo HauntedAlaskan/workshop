@@ -1,4 +1,4 @@
-# Emberboard
+# Haunted Forum
 
 A full-featured, MyBB-style community forum that runs entirely on Cloudflare:
 
@@ -187,6 +187,8 @@ npx wrangler login
    ```bash
    npm run deploy
    ```
+
+   The Cloudflare resources keep the internal name `emberboard` (Worker, database and bucket). Visitors never see it; the board name shown on the site is set in **Admin CP → Settings**.
 
 6. **Add a custom domain** in the dashboard (Workers & Pages → emberboard → Settings → Domains & Routes) so that it matches `SITE_URL`. Then log in as the admin and go to **Admin CP → Dashboard**: the configuration checks show anything still missing.
 
