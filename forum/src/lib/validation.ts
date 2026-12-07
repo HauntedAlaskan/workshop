@@ -5,7 +5,7 @@ export const usernameSchema = z
   .trim()
   .min(3, "Username must be at least 3 characters.")
   .max(24, "Username must be at most 24 characters.")
-  .regex(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/, "Use letters, numbers, '_', '.', '-' and start with a letter or number.");
+  .regex(/^[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9_])?$/, "Use letters, numbers, '_', '.', '-'; start with a letter or number and do not end with '.' or '-'.");
 
 export const emailSchema = z.string().trim().max(254).pipe(z.email("Enter a valid email address."));
 

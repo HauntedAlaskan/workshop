@@ -6,7 +6,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { makeDb } from "@/db";
 import type { Ctx } from "./ctx";
 import { issueCsrfToken } from "./csrf";
-import { forumAccessFor, loadViewer, sessionCookieName, type Viewer } from "./session";
+import { forumAccessFor, loadAllGroups, loadViewer, sessionCookieName, type Viewer } from "./session";
 import { getSettings } from "./settings";
 import { touchUser } from "./services/activity";
 
@@ -69,3 +69,5 @@ export async function requireAdmin() {
   if (!v.perms.isAdmin) redirect("/");
   return v;
 }
+
+export const getGroupMap = cache(async () => new Map((await loadAllGroups(await getCtx())).map((g) => [g.id, g])));
