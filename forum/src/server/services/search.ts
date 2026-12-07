@@ -72,10 +72,11 @@ export interface SearchHit {
 
 export async function searchPosts(ctx: Ctx, f: SearchFilters): Promise<{ hits: SearchHit[]; hasMore: boolean }> {
   const q = toFtsQuery(f.q);
-  if (!q || !f.forumIds.length) return { hits: [], hasMore: false };
+  // Keywords are required unless filtering by author ("all posts by X", newest first).
+  if ((!q && !f.authorId) || !f.forumIds.length) return { hits: [], hasMore: false };
   const perPage = f.perPage ?? 20;
-  const match = f.titlesOnly ? `title : (${q})` : q;
-  const conds = [sql`search_index MATCH ${match}`, sql`p.status = 'visible'`, sql`t.status = 'visible'`, sql`p.forum_id IN (${sql.join(f.forumIds.map((id) => sql`${id}`), sql`, `)})`];
+  const match = q ? (f.titlesOnly ? `title : (${q})` : q) : null;
+  const conds = [match ? sql`search_index MATCH ${match}` : sql`1 = 1`, sql`p.status = 'visible'`, sql`t.status = 'visible'`, sql`p.forum_id IN (${sql.join(f.forumIds.map((id) => sql`${id}`), sql`, `)})`];
   if (f.authorId) conds.push(sql`p.user_id = ${f.authorId}`);
   if (f.sinceDays) conds.push(sql`p.created_at >= ${ctx.now() - f.sinceDays * 86400_000}`);
   const rows = await ctx.db.all<{
@@ -88,12 +89,12 @@ export async function searchPosts(ctx: Ctx, f: SearchFilters): Promise<{ hits: S
     snip: string;
   }>(sql`
     SELECT p.id AS post_id, p.thread_id, t.title, p.forum_id, p.user_id, p.created_at,
-           snippet(search_index, 1, '[[[', ']]]', '…', 24) AS snip
+           ${match ? sql`snippet(search_index, 1, '[[[', ']]]', '…', 24)` : sql`substr(search_index.body, 1, 200)`} AS snip
     FROM search_index
     JOIN posts p ON p.id = search_index.rowid
     JOIN threads t ON t.id = p.thread_id
     WHERE ${sql.join(conds, sql` AND `)}
-    ORDER BY bm25(search_index, 5.0, 1.0), p.created_at DESC
+    ORDER BY ${match ? sql`bm25(search_index, 5.0, 1.0), ` : sql``}p.created_at DESC
     LIMIT ${perPage + 1} OFFSET ${(f.page - 1) * perPage}
   `);
   const hits = rows.slice(0, perPage).map((r) => ({

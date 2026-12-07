@@ -619,3 +619,6 @@ export type Group = typeof groups.$inferSelect;
 export type Forum = typeof forums.$inferSelect;
 export type Thread = typeof threads.$inferSelect;
 export type Post = typeof posts.$inferSelect;
+export type Upgrade = typeof upgrades.$inferSelect;
+export type Award = typeof awards.$inferSelect;
+export type Rank = typeof ranks.$inferSelect;

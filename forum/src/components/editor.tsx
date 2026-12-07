@@ -40,6 +40,7 @@ export function BBEditor({
   rows = 10,
   label = "Message",
   autoFocus = false,
+  required = true,
 }: {
   name?: string;
   defaultValue?: string;
@@ -51,6 +52,7 @@ export function BBEditor({
   rows?: number;
   label?: string;
   autoFocus?: boolean;
+  required?: boolean;
 }) {
   const ta = useRef<HTMLTextAreaElement>(null);
   const [tab, setTab] = useState<"write" | "preview">("write");
@@ -240,7 +242,7 @@ export function BBEditor({
           defaultValue={defaultValue}
           rows={rows}
           maxLength={maxLength}
-          required
+          required={required}
           autoFocus={autoFocus}
           onChange={(e) => setLen(e.target.value.length)}
           aria-describedby={`${name}-error`}

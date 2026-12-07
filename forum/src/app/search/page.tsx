@@ -32,7 +32,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   let results: Awaited<ReturnType<typeof searchPosts>> | null = null;
   let error: string | null = null;
   let authorMissing = false;
-  if (q.trim()) {
+  if (q.trim() || sp.author?.trim()) {
     const rl = await hit(ctx.env.KV, `search:${viewer.user?.id ?? ctx.ip}`, 30, 60, ctx.now());
     if (!rl.ok) error = `You are searching too quickly. Try again in ${rl.retryAfter}s.`;
     else {
@@ -75,7 +75,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             Keywords
           </label>
           <input id="q" name="q" className="input" defaultValue={q} placeholder="e.g. dragon* tips" maxLength={200} />
-          <p className="muted mt-1 text-xs">All words must match. End a word with * for prefix search.</p>
+          <p className="muted mt-1 text-xs">All words must match. End a word with * for prefix search. Leave empty with an author to list their posts.</p>
         </div>
         <div>
           <label htmlFor="forum" className="label">

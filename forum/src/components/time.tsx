@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 
 function relative(ts: number, now: number) {
   const s = Math.round((now - ts) / 1000);
+  if (s < -45) {
+    const f = -s;
+    if (f < 3600) return `in ${Math.round(f / 60)} min`;
+    if (f < 86400) return `in ${Math.round(f / 3600)} h`;
+    if (f < 7 * 86400) return `in ${Math.round(f / 86400)} d`;
+    return null;
+  }
   if (s < 45) return "just now";
   if (s < 3600) return `${Math.round(s / 60)} min ago`;
   if (s < 86400) return `${Math.round(s / 3600)} h ago`;
