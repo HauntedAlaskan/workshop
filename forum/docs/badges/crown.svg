@@ -1,27 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe27a"/>
-      <stop offset="0.55" stop-color="#f5b82e"/>
-      <stop offset="1" stop-color="#c9850f"/>
-    </linearGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7c443"/>
-      <stop offset="1" stop-color="#b8740a"/>
-    </linearGradient>
-  </defs>
-  <!-- crown body -->
-  <path d="M8 22 L20 34 L32 12 L44 34 L56 22 L51 48 H13 Z" fill="url(#gold)" stroke="#7a4a05" stroke-width="2.5" stroke-linejoin="round"/>
-  <!-- band -->
-  <rect x="12" y="46" width="40" height="9" rx="2" fill="url(#band)" stroke="#7a4a05" stroke-width="2.5"/>
-  <!-- tip orbs -->
-  <circle cx="8" cy="21" r="4" fill="#ffe27a" stroke="#7a4a05" stroke-width="2"/>
-  <circle cx="32" cy="10" r="4.5" fill="#ffe27a" stroke="#7a4a05" stroke-width="2"/>
-  <circle cx="56" cy="21" r="4" fill="#ffe27a" stroke="#7a4a05" stroke-width="2"/>
-  <!-- jewels -->
-  <circle cx="22" cy="50.5" r="2.6" fill="#e0245e" stroke="#7a1033" stroke-width="1"/>
-  <circle cx="32" cy="50.5" r="2.8" fill="#2f8cff" stroke="#123f80" stroke-width="1"/>
-  <circle cx="42" cy="50.5" r="2.6" fill="#1fbf75" stroke="#0b5c37" stroke-width="1"/>
-  <!-- highlight -->
-  <path d="M15 40 L20 36 L32 17" fill="none" stroke="#fff6cf" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <path fill="#E2A93B" fill-rule="evenodd" d="
+    M6 18 L20 30 L32 10 L44 30 L58 18 L53 44 H11 Z
+    M11 48 H53 V54 H11 Z"/>
 </svg>
