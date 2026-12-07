@@ -3,6 +3,9 @@ import { emailTokens, sessions } from "@/db/schema";
 import type { Ctx } from "../ctx";
 import { prunePresence } from "./activity";
 import { expireSecondaryGroups } from "./upgrades";
+import { runDigests } from "./digest";
+import { pruneNotifications } from "./notify";
+import { pruneOrphanAttachments } from "./uploads";
 
 /** Hourly maintenance. Each step is independent so one failure does not block the rest. */
 export async function runHourly(ctx: Ctx) {
@@ -21,6 +24,18 @@ export async function runHourly(ctx: Ctx) {
   }
 }
 
+/** Daily jobs: email digests and housekeeping. */
 export async function runDaily(ctx: Ctx) {
-  void ctx;
+  const steps: [string, () => Promise<unknown>][] = [
+    ["digests", () => runDigests(ctx)],
+    ["notifications", () => pruneNotifications(ctx)],
+    ["orphan_attachments", () => pruneOrphanAttachments(ctx)],
+  ];
+  for (const [name, fn] of steps) {
+    try {
+      await fn();
+    } catch (e) {
+      console.error(`daily cron step ${name} failed`, e);
+    }
+  }
 }

@@ -15,6 +15,13 @@
       "when": 1796605858033,
       "tag": "0001_search_fts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796608610831,
+      "tag": "0002_pm_email",
+      "breakpoints": true
     }
   ]
 }

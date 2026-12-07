@@ -78,6 +78,7 @@ export const users = sqliteTable(
     emailDigest: text("email_digest").notNull().default("off"), // off | daily | weekly
     lastDigestAt: ts("last_digest_at"),
     allowPms: bool("allow_pms").notNull().default(true),
+    emailOnPm: bool("email_on_pm").notNull().default(false),
     hideOnline: bool("hide_online").notNull().default(false),
     markAllReadAt: ts("mark_all_read_at"),
     lastVisitAt: ts("last_visit_at"), // start of the previous visit (for "new posts")

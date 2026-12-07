@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `email_on_pm` integer DEFAULT false NOT NULL;

@@ -691,9 +691,9 @@ export async function usersByIds(ctx: Ctx, ids: number[]) {
 
 export async function subscribe(ctx: Ctx, viewer: Viewer, access: ForumAccess, threadId: number, on: boolean) {
   if (!viewer.user) throw new AppError("You need to be logged in.", 401);
-  const t = await ctx.db.select().from(threads).where(eq(threads.id, threadId)).get();
-  if (!t || !access.get(t.forumId).canRead) throw new NotFoundError("Thread not found.");
   if (on) {
+    const t = await ctx.db.select().from(threads).where(eq(threads.id, threadId)).get();
+    if (!t || !access.get(t.forumId).canRead) throw new NotFoundError("Thread not found.");
     await ctx.db.insert(threadSubscriptions).values({ userId: viewer.user.id, threadId, createdAt: ctx.now() }).onConflictDoNothing().run();
   } else {
     await ctx.db.delete(threadSubscriptions).where(and(eq(threadSubscriptions.userId, viewer.user.id), eq(threadSubscriptions.threadId, threadId))).run();
