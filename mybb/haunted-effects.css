@@ -1,0 +1,174 @@
+/*
+ * Haunted Forum name and title effects for MyBB.
+ * Add this as a stylesheet in Admin CP > Templates & Style > Themes > (your theme) > Add Stylesheet,
+ * attached to global. Use it from a group's "Username Style", for example:
+ *   <span class="fx fx-fire">{username}</span>
+ * Effects that use the group colour read --fx-color:
+ *   <span class="fx fx-glow" style="color:#4F8FE8;--fx-color:#4F8FE8">{username}</span>
+ * Glitch also needs data-text:
+ *   <span class="fx fx-glitch" style="--fx-color:#2FB36F" data-text="{username}">{username}</span>
+ */
+.fx {
+  position: relative;
+  display: inline-block;
+  text-decoration-color: currentColor;
+}
+/* Gradient effects paint the text with a moving background. */
+.fx-fire,
+.fx-rainbow,
+.fx-gold,
+.fx-ice,
+.fx-toxic,
+.fx-blood,
+.fx-sparkle {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.fx-glow {
+  text-shadow: 0 0 4px var(--fx-color, currentColor), 0 0 10px var(--fx-color, currentColor);
+  animation: fx-pulse 2.4s ease-in-out infinite;
+}
+@keyframes fx-pulse {
+  50% { text-shadow: 0 0 2px var(--fx-color, currentColor), 0 0 5px var(--fx-color, currentColor); }
+}
+
+.fx-fire {
+  background-image: linear-gradient(0deg, #ff2d00 0%, #ff7a00 35%, #ffc400 70%, #fff3a0 100%);
+  background-size: 100% 200%;
+  filter: drop-shadow(0 0 3px rgba(255, 90, 0, 0.75));
+  animation: fx-fire 1.1s ease-in-out infinite alternate;
+}
+@keyframes fx-fire {
+  0% { background-position: 0 0; filter: drop-shadow(0 -1px 2px rgba(255, 80, 0, 0.7)); }
+  50% { filter: drop-shadow(0 -2px 5px rgba(255, 140, 0, 0.9)); }
+  100% { background-position: 0 100%; filter: drop-shadow(0 -1px 3px rgba(255, 50, 0, 0.8)); }
+}
+
+.fx-rainbow {
+  background-image: linear-gradient(90deg, #ff3b3b, #ff9f1a, #ffe11a, #3ddc5c, #2fa8ff, #8a5cff, #ff3bd5, #ff3b3b);
+  background-size: 300% 100%;
+  animation: fx-slide 4s linear infinite;
+}
+
+.fx-gold {
+  background-image: linear-gradient(100deg, #a86b00 0%, #e2a93b 30%, #fff1b8 45%, #e2a93b 60%, #a86b00 100%);
+  background-size: 250% 100%;
+  animation: fx-slide 3s linear infinite;
+}
+
+.fx-ice {
+  background-image: linear-gradient(100deg, #3aa8ff 0%, #9fe3ff 35%, #ffffff 50%, #9fe3ff 65%, #3aa8ff 100%);
+  background-size: 250% 100%;
+  filter: drop-shadow(0 0 3px rgba(120, 210, 255, 0.7));
+  animation: fx-slide 3.5s linear infinite;
+}
+
+.fx-toxic {
+  background-image: linear-gradient(0deg, #3cff00, #b6ff3a, #3cff00);
+  background-size: 100% 200%;
+  animation: fx-toxic 1.8s ease-in-out infinite;
+}
+@keyframes fx-toxic {
+  0%, 100% { background-position: 0 0; filter: drop-shadow(0 0 2px rgba(80, 255, 0, 0.6)); }
+  50% { background-position: 0 100%; filter: drop-shadow(0 0 7px rgba(120, 255, 0, 0.95)); }
+}
+
+.fx-blood {
+  background-image: linear-gradient(180deg, #ff4d4d 0%, #b30000 55%, #5c0000 100%);
+  animation: fx-heartbeat 1.6s ease-in-out infinite;
+}
+@keyframes fx-heartbeat {
+  0%, 40%, 100% { filter: drop-shadow(0 1px 1px rgba(140, 0, 0, 0.6)); }
+  15% { filter: drop-shadow(0 2px 5px rgba(220, 0, 0, 0.95)); }
+  28% { filter: drop-shadow(0 1px 3px rgba(200, 0, 0, 0.8)); }
+}
+
+/* Glitter: white specks drifting across the group colour. */
+.fx-sparkle {
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 80%, #fff 0 0.8px, transparent 1.3px),
+    linear-gradient(var(--fx-color, #e879f9), var(--fx-color, #e879f9));
+  background-size: 9px 9px, 13px 13px, 7px 7px, 100% 100%;
+  filter: drop-shadow(0 0 2px var(--fx-color, #e879f9));
+  animation: fx-glitter 2.5s linear infinite;
+}
+@keyframes fx-glitter {
+  to { background-position: 9px 9px, -13px 13px, 7px -7px, 0 0; }
+}
+
+.fx-neon {
+  text-shadow: 0 0 2px #fff, 0 0 6px var(--fx-color, currentColor), 0 0 12px var(--fx-color, currentColor);
+  animation: fx-flicker 3s linear infinite;
+}
+@keyframes fx-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 6px var(--fx-color, currentColor), 0 0 12px var(--fx-color, currentColor); }
+  20%, 24%, 55% { opacity: 0.55; text-shadow: none; }
+}
+
+.fx-ghost {
+  -webkit-text-fill-color: #6b7da8;
+  color: #6b7da8;
+  text-shadow: 0 0 6px rgba(190, 210, 255, 0.9), 0 0 14px rgba(140, 170, 255, 0.5);
+  animation: fx-ghost 4s ease-in-out infinite;
+}
+/* On a dark theme, swap the ghost colour for #d9e4ff. */
+@keyframes fx-ghost {
+  0%, 100% { opacity: 0.95; transform: translateY(0); filter: blur(0); }
+  50% { opacity: 0.45; transform: translateY(-2px); filter: blur(0.6px); }
+}
+
+/* Glitch: two offset copies of the text (from data-text) jitter in red and cyan. */
+.fx-glitch::before,
+.fx-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fx-glitch::before {
+  color: #ff2bd6;
+  clip-path: inset(0 0 55% 0);
+  animation: fx-glitch-a 2.2s steps(1) infinite;
+}
+.fx-glitch::after {
+  color: #22e3ff;
+  clip-path: inset(55% 0 0 0);
+  animation: fx-glitch-b 2.2s steps(1) infinite;
+}
+@keyframes fx-glitch-a {
+  0%, 86%, 100% { transform: none; opacity: 0; }
+  88% { transform: translate(-2px, 0); opacity: 0.9; }
+  92% { transform: translate(2px, -1px); opacity: 0.9; }
+  96% { transform: translate(-1px, 1px); opacity: 0.9; }
+}
+@keyframes fx-glitch-b {
+  0%, 86%, 100% { transform: none; opacity: 0; }
+  89% { transform: translate(2px, 0); opacity: 0.9; }
+  93% { transform: translate(-2px, 1px); opacity: 0.9; }
+  97% { transform: translate(1px, -1px); opacity: 0.9; }
+}
+
+.fx-shadow {
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55), 2px 2px 0 rgba(0, 0, 0, 0.35), 3px 3px 4px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes fx-slide {
+  to { background-position: -300% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx,
+  .fx::before,
+  .fx::after {
+    animation: none !important;
+  }
+  .fx-glitch::before,
+  .fx-glitch::after {
+    display: none;
+  }
+}
