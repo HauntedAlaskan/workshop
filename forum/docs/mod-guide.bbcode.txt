@@ -1,0 +1,139 @@
+[size=6][b]Haunted Forum — Moderator Guide[/b][/size]
+
+[size=5][b]Welcome[/b][/size]
+Moderators keep Haunted Forum on topic and safe: you handle reports, approve new members' first posts, tidy threads, and warn, mute or ban members who break the rules. Every action you take is recorded in the mod log.
+
+The [b]Mod CP[/b] is your control panel. Open it with the [b]Mod CP[/b] link in the top bar, or go to [url=https://forum.hauntedalaskan.com/mod]forum.hauntedalaskan.com/mod[/url]. Its menu has:
+[list]
+[*][b]Overview[/b] — counts of open reports and posts awaiting approval
+[*][b]Reports[/b] — posts, profiles and private messages members have reported
+[*][b]Approval queue[/b] — new members' posts waiting for review before they appear
+[*][b]Deleted content[/b] — soft-deleted threads and posts, which you can restore
+[*][b]Bans[/b] — everyone currently banned, with reason and end date
+[*][b]Mod log[/b] — every moderation action, who took it and when
+[/list]
+Most thread and post tools also appear directly in forums and threads, so you rarely need to leave the page you're reading.
+
+[size=5][b]Thread and post tools[/b][/size]
+You can fix most problems from the forum list or the thread itself, and nothing you delete is gone for good: deletes are soft and can be undone from [b]Deleted content[/b].
+
+[b]From a forum list.[/b] Tick the box beside one or more threads, pick an action, and submit:
+[list]
+[*][b]Lock / unlock[/b] stops or allows new replies.
+[*][b]Stick / unstick[/b] pins a thread to the top of its forum.
+[*][b]Announce / unannounce[/b] shows the thread as an announcement.
+[*][b]Move[/b] sends the threads to another forum.
+[*][b]Merge[/b] folds the selected threads into the oldest one. Replies keep their original dates.
+[*][b]Delete[/b] soft-deletes; [b]Restore[/b] brings deleted threads back.
+[/list]
+[b]Inside a thread.[/b] Open the [b]Moderation tools[/b] panel above the posts. It has the same lock, stick, announce and delete buttons, plus:
+[list]
+[*][b]Edit title and prefix[/b] to fix a misleading or shouty title.
+[*][b]Move thread to[/b] another forum.
+[*][b]Merge[/b] another thread into this one.
+[*][b]Approve thread[/b] if it is still waiting in the approval queue.
+[/list]
+[b]Working on posts.[/b] Tick the boxes on individual posts, then choose an action in the post tools at the bottom of the panel:
+[list]
+[*][b]Delete[/b] hides the posts from members.
+[*][b]Restore[/b] and [b]Approve[/b] bring posts back or publish pending ones.
+[*][b]Split[/b] moves the selected posts into a new thread. Give it a title and pick its forum. Use this when a side conversation takes over a thread.
+[*][b]Purge[/b] permanently erases posts that are already deleted. Only admins can purge.
+[/list]
+Add a short reason when the form asks for one. It goes into the mod log, and it's how other staff know why you acted.
+
+Edit a member's post only to remove something that breaks the rules, such as personal details or a slur. Don't rewrite opinions or fix spelling.
+
+[size=5][b]Reports and the approval queue[/b][/size]
+Check [b]Reports[/b] and the [b]Approval queue[/b] every time you visit. The Overview page shows how many items are waiting in each.
+
+[b]Reports.[/b] Members can report a post, a profile, or a private message. The forum blocks report spam on its own: each member can file up to 10 reports an hour, can't report the same thing twice, and can't report their own content. For a reported PM, you see only the reported message, not the rest of the conversation. Respect that privacy and don't ask the member for more of it unless you truly need context.
+
+Work through each report like this:
+[list=1]
+[*]Open the reported content and read it in context. Read the posts around it, not just the flagged line.
+[*]Decide whether it breaks the rules. If you're unsure, ask an admin before acting.
+[*]Act: edit, delete, move, or warn, mute or ban the member. Start with the lightest step that fixes the problem.
+[*]Close the report, with a note saying what you did, or that no action was needed.
+[/list]
+Don't take reports about your own posts or about someone you're arguing with. Leave those for another moderator.
+
+[b]Approval queue.[/b] A new member's first posts (2 by default; admins can change the number) wait here before anyone else sees them. This keeps spam bots off the board.
+[list]
+[*][b]Approve[/b] anything that's a genuine attempt to take part, even if it's clumsy or off-topic. You can move it afterwards.
+[*][b]Reject[/b] spam, ads, and anything that breaks the rules. Rejecting a new thread soft-deletes it.
+[*]If an account posts nothing but spam, reject the posts and ban the account. Your reason can be as simple as "spam".
+[/list]
+
+[size=5][b]Warnings, mutes and bans[/b][/size]
+Use the lightest step that will change the behaviour: a quiet word, then a warning, then a mute, and a ban last. Spam bots and clear bad-faith accounts are the exception and can be banned straight away.
+
+To act on a member, click [b]Warn[/b] on one of their posts, or open their profile and go to its moderation page. The page has three forms, plus the member's warning and ban history. Read the history first.
+
+[b]Warnings.[/b] A warning carries points, an expiry, and a reason the member can see.
+[list]
+[*][b]Points.[/b] Use 1 for minor slips and more for serious or repeated ones.
+[*][b]Expires after (days).[/b] Points stop counting when the warning expires. The default is 30 days; 0 means it never expires.
+[*][b]Reason.[/b] Write it for the member. Say what rule they broke and what to do differently.
+[/list]
+Admins set warning levels. When a member's active points reach a level, the forum applies that level's penalty automatically: a mute, a temporary ban, or a permanent ban. If several levels are crossed, the strongest one wins. You can [b]Revoke[/b] a warning that was a mistake; their points update immediately.
+
+[b]Mutes.[/b] A muted member can still read and log in, but can't post, send PMs, use the shoutbox, or give reputation. Set the length in hours (24 is the default) and give a reason. Use [b]Remove mute[/b] to end it early.
+
+[b]Bans.[/b] A ban moves the member into the Banned group and shows them your reason. Set the duration in hours, or 0 for permanent. When a ban is lifted, by you with [b]Lift ban[/b] or automatically when it runs out, the member goes back to the group they were in before. Current bans are listed on the [b]Bans[/b] page.
+
+Expired mutes and bans are cleared automatically every hour, so a ban can last up to an hour past its end time.
+
+[b]Who you can act on.[/b]
+[list]
+[*]You can't warn, mute or ban yourself.
+[*]Admins can't be warned, muted or banned.
+[*]Only admins can take action against other moderators. If a moderator is the problem, tell an admin.
+[/list]
+
+[size=5][b]Logs, IP lookup and what admins handle[/b][/size]
+Everything you do is logged, so act as if every other staff member will read it, because they can.
+
+[b]Mod log.[/b] This lists every moderation action: thread and post changes, warnings, mutes and bans, report decisions, reputation removals and shoutbox clean-ups. Each entry shows who acted, when, and the reason. Use it to check whether someone has already dealt with a problem, and to see a member's history before you decide on a penalty.
+
+[b]Deleted content.[/b] Soft-deleted threads and posts collect here. Restore anything deleted by mistake. Only admins can purge content permanently.
+
+[b]IP lookup (admins only).[/b] Admins can see the IP addresses an account has used and other accounts that share them. This helps catch ban evasion and sock puppets. If you suspect someone has come back on a new account, give an admin both usernames and let them check. A shared IP isn't proof on its own, since families, schools and mobile networks share addresses.
+
+[b]Admins handle:[/b]
+[list]
+[*]Forums, categories, permissions and thread prefixes
+[*]User groups, including adding or removing moderators
+[*]Warning levels and the automatic penalties tied to them
+[*]Board settings, including how many posts new members need approved
+[*]Purging content, IP lookups and the full audit log
+[*]Action against moderators, and appeals of your decisions
+[/list]
+If a member appeals a ban or warning you gave, don't decide the appeal yourself. Pass it to an admin with a link to the content and your reason.
+
+[size=5][b]House rules for moderators[/b][/size]
+Members trust the board when moderation is fair, consistent and boring. These rules keep it that way.
+[list]
+[*][b]Be consistent.[/b] Treat the same behaviour the same way, whoever posted it.
+[*][b]Don't moderate your own arguments.[/b] If you're involved, hand it to another moderator.
+[*][b]Always give a reason.[/b] Members see warning and ban reasons. Keep them short, polite and specific.
+[*][b]Moderate in private.[/b] Explain decisions by PM, not in the thread. A short public note such as "Thread locked: off-topic" is fine.
+[*][b]Keep staff matters private.[/b] Don't share reports, IP details or the mod log outside the team.
+[*][b]Undo your own mistakes quickly.[/b] Restore, revoke or lift, and add a note in the reason.
+[*][b]When in doubt, ask an admin.[/b] A short delay is better than a wrong ban.
+[/list]
+
+[size=5][b]Quick reference[/b][/size]
+[list]
+[*][b]Spam or ad from a new account:[/b] reject it in the approval queue and ban the account permanently.
+[*][b]Thread in the wrong forum:[/b] move it.
+[*][b]The same topic posted twice:[/b] merge the newer thread into the older one.
+[*][b]Side conversation taking over a thread:[/b] split those posts into a new thread.
+[*][b]Heated thread that keeps going downhill:[/b] lock it and post a short note saying why.
+[*][b]First minor rule break:[/b] quiet word by PM, or a 1-point warning.
+[*][b]Repeated or serious rule break:[/b] a warning with more points, or a mute.
+[*][b]Harassment, threats or illegal content:[/b] delete it, ban the account and tell an admin.
+[*][b]Suspected ban evasion:[/b] send both usernames to an admin for an IP lookup.
+[*][b]You made a mistake:[/b] restore, revoke or lift it, and note why.
+[*][b]Member appeals your decision:[/b] pass it to an admin.
+[/list]
