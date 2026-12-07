@@ -15,6 +15,7 @@ export interface ShoutView {
   userId: number;
   username: string;
   color: string;
+  effect: string;
   bold: boolean;
   italic: boolean;
   html: string;
@@ -27,7 +28,7 @@ export function renderShout(content: string) {
 
 export async function recentShouts(ctx: Ctx, limit = 30): Promise<ShoutView[]> {
   const rows = await ctx.db
-    .select({ s: shouts, username: users.username, color: groups.color, bold: groups.styleBold, italic: groups.styleItalic })
+    .select({ s: shouts, username: users.username, color: groups.color, effect: groups.nameEffect, bold: groups.styleBold, italic: groups.styleItalic })
     .from(shouts)
     .innerJoin(users, eq(users.id, shouts.userId))
     .innerJoin(groups, eq(groups.id, users.groupId))
@@ -39,6 +40,7 @@ export async function recentShouts(ctx: Ctx, limit = 30): Promise<ShoutView[]> {
     userId: r.s.userId,
     username: r.username,
     color: r.color,
+    effect: r.effect,
     bold: r.bold,
     italic: r.italic,
     html: renderShout(r.s.content),
@@ -65,6 +67,7 @@ export async function postShout(ctx: Ctx, viewer: Viewer, input: unknown): Promi
     userId: user.id,
     username: user.username,
     color: viewer.group.color,
+    effect: viewer.group.nameEffect,
     bold: viewer.group.styleBold,
     italic: viewer.group.styleItalic,
     html: renderShout(filtered),

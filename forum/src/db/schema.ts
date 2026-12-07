@@ -24,6 +24,8 @@ export const groups = sqliteTable("groups", {
   styleItalic: bool("style_italic").notNull().default(false),
   badgeKey: text("badge_key"), // R2 key of badge image
   userTitle: text("user_title").notNull().default(""),
+  nameEffect: text("name_effect").notNull().default(""), // key from lib/effects.ts or ""
+  titleEffect: text("title_effect").notNull().default(""),
   sortOrder: integer("sort_order").notNull().default(0),
   isSystem: bool("is_system").notNull().default(false),
   // Global permissions

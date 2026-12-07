@@ -1,5 +1,6 @@
 import { and, asc, count, desc, eq, isNull, like, ne, or, type SQL } from "drizzle-orm";
 import { z } from "zod";
+import { isEffect } from "@/lib/effects";
 import { backupCodes, bans, groups, userSecondaryGroups, users, type Group } from "@/db/schema";
 import { GROUP_PERM_KEYS } from "@/lib/permissions";
 import { GROUP } from "@/lib/constants";
@@ -138,6 +139,8 @@ const groupSchema = z.object({
   styleBold: z.boolean(),
   styleItalic: z.boolean(),
   userTitle: z.string().trim().max(40).default(""),
+  nameEffect: z.string().refine((v) => v === "" || isEffect(v), "Unknown effect.").default(""),
+  titleEffect: z.string().refine((v) => v === "" || isEffect(v), "Unknown effect.").default(""),
   sortOrder: z.coerce.number().int().min(-1000).max(1000).default(0),
   ...Object.fromEntries(GROUP_PERM_KEYS.map((k) => [k, z.boolean()])),
 });
@@ -151,6 +154,8 @@ export function parseGroupForm(form: FormData) {
     styleBold: form.get("styleBold") === "on",
     styleItalic: form.get("styleItalic") === "on",
     userTitle: get("userTitle"),
+    nameEffect: get("nameEffect"),
+    titleEffect: get("titleEffect"),
     sortOrder: get("sortOrder") || 0,
     ...Object.fromEntries(GROUP_PERM_KEYS.map((k) => [k, form.get(k) === "on"])),
   };

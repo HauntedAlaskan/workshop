@@ -52,7 +52,7 @@ A MyBB-style community forum running on Cloudflare, built with:
 - **Administration (Admin CP)**
   - Dashboard.
   - Forum structure and the permission matrix, prefixes.
-  - Members, groups (with badges), ranks, awards, upgrades.
+  - Members, groups (with badges and animated name and title effects such as fire, rainbow, gold and ghost), ranks, awards, upgrades.
   - Warning levels, word filters.
   - Every site setting, including the announcement banner.
   - Email templates with test sends.

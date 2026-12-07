@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { renderBBCode, toPlainText } from "@/lib/bbcode";
 import { idSchema } from "@/lib/validation";
-import { Avatar, GroupBadge, UserLink } from "@/components/user";
+import { Avatar, GroupBadge, TitleText, UserLink } from "@/components/user";
 import { Time } from "@/components/time";
 import { getCtx, getCsrfToken, getForumAccess, getGroupMap, getSiteSettings, getViewer } from "@/server/next";
 import { profileView, memberLastActive } from "@/server/services/profile";
@@ -62,7 +62,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 const g = groups.get(gid);
                 return g ? <GroupBadge key={gid} group={g} /> : null;
               })}
-              {user.displayTitle && <span className="muted">{user.displayTitle}</span>}
+              {user.displayTitle && <TitleText text={user.displayTitle} group={group} className="muted" />}
               {rank && (
                 <span title={`Rank: ${rank.title}`} style={rank.color ? { color: rank.color } : undefined}>
                   {rank.title} <span className="text-amber-400" aria-label={`${rank.stars} stars`}>{"★".repeat(Math.min(rank.stars, 10))}</span>

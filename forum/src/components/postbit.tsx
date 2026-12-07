@@ -3,7 +3,7 @@ import type { PostView } from "@/server/services/posts";
 import { ActionForm, SubmitButton } from "./form";
 import { MultiQuoteButton, ReactionBar } from "./post-client";
 import { Time } from "./time";
-import { Avatar, GroupBadge, UserLink } from "./user";
+import { Avatar, GroupBadge, TitleText, UserLink } from "./user";
 import { PostModTools } from "./post-mod-tools";
 import { deletePostAction } from "@/app/forum-actions";
 
@@ -42,7 +42,11 @@ export function Postbit({
             <div id={`pid${post.id}-author`} className="text-sm">
               {deleted ? <span className="muted">Deleted user</span> : <UserLink id={author!.id} username={author!.username} group={group} />}
             </div>
-            {author?.displayTitle && <div className="italic">{author.displayTitle}</div>}
+            {author?.displayTitle && (
+              <div className="italic">
+                <TitleText text={author.displayTitle} group={group} />
+              </div>
+            )}
             {group && <GroupBadge group={group} />}
             {rank && (
               <div title={rank.title}>

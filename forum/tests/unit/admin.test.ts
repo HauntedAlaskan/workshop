@@ -178,6 +178,22 @@ describe("groups", () => {
     await expect(U.saveGroup(ctx, admin, null, U.parseGroupForm(nf))).rejects.toThrow(/Banned group/);
   });
 
+  it("saves name and title effects and rejects unknown ones", async () => {
+    const { ctx, admin } = await setup();
+    const f = new FormData();
+    f.set("name", "Legends");
+    f.set("nameEffect", "fire");
+    f.set("titleEffect", "sparkle");
+    const gid = await U.saveGroup(ctx, admin, null, U.parseGroupForm(f));
+    const g = (await ctx.db.select().from(groups).where(eq(groups.id, gid)).get())!;
+    expect(g).toMatchObject({ nameEffect: "fire", titleEffect: "sparkle" });
+    f.set("nameEffect", "javascript:alert(1)");
+    await expect(U.saveGroup(ctx, admin, gid, U.parseGroupForm(f))).rejects.toThrow();
+    f.set("nameEffect", "");
+    await U.saveGroup(ctx, admin, gid, U.parseGroupForm(f));
+    expect((await ctx.db.select().from(groups).where(eq(groups.id, gid)).get())!.nameEffect).toBe("");
+  });
+
   it("deleting a custom group moves members to Member and fixes stored ban groups", async () => {
     const { ctx, admin, memberId } = await setup();
     const f = new FormData();

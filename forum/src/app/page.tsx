@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ActionForm, SubmitButton } from "@/components/form";
 import { Breadcrumbs, ForumTable } from "@/components/forum-list";
-import { UserLink } from "@/components/user";
+import { groupColorStyle, UserLink } from "@/components/user";
+import { effectClass } from "@/lib/effects";
 import { Shoutbox } from "@/components/shoutbox";
 import { getCsrfToken, getCtx, getForumAccess, getGroupMap, getSiteSettings, getViewer } from "@/server/next";
 import { boardStats, forumTree, unreadByForum, type ForumNode } from "@/server/services/forum";
@@ -92,7 +93,7 @@ export default async function IndexPage() {
               {[...groups.values()]
                 .filter((g) => !g.isBanned && g.color)
                 .map((g) => (
-                  <span key={g.id} className={`${g.styleBold ? "font-bold" : ""} ${g.styleItalic ? "italic" : ""}`} style={{ color: g.color }}>
+                  <span key={g.id} className={`${g.styleBold ? "font-bold" : ""} ${g.styleItalic ? "italic" : ""} ${effectClass(g.nameEffect)}`} style={groupColorStyle(g.color)} data-text={g.name}>
                     {g.name}
                   </span>
                 ))}

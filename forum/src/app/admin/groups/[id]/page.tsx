@@ -6,6 +6,8 @@ import { groups, type Group } from "@/db/schema";
 import { GROUP_PERM_KEYS, type GroupPermKey } from "@/lib/permissions";
 import { GROUP } from "@/lib/constants";
 import { idSchema } from "@/lib/validation";
+import { EFFECTS, effectClass } from "@/lib/effects";
+import { groupColorStyle } from "@/components/user";
 import { getCsrfToken, getCtx, requireAdmin } from "@/server/next";
 import { deleteGroupAction, saveGroupAction } from "../../actions";
 
@@ -32,7 +34,7 @@ const PERM_LABEL: Record<GroupPermKey, string> = {
   bypassFlood: "Bypasses flood and rate limits",
 };
 
-const DEFAULTS: Partial<Group> = { name: "", description: "", color: "", userTitle: "", sortOrder: 0, styleBold: false, styleItalic: false };
+const DEFAULTS: Partial<Group> = { name: "", description: "", color: "", userTitle: "", nameEffect: "", titleEffect: "", sortOrder: 0, styleBold: false, styleItalic: false };
 
 export default async function AdminGroupPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
@@ -90,6 +92,47 @@ export default async function AdminGroupPage({ params }: { params: Promise<{ id:
                 </label>
               </div>
             </fieldset>
+            <div className="mb-3">
+              <label htmlFor="eg-name-fx" className="label">
+                Name effect
+              </label>
+              <select id="eg-name-fx" name="nameEffect" className="input" defaultValue={group.nameEffect ?? ""}>
+                <option value="">None</option>
+                {EFFECTS.map((e) => (
+                  <option key={e.key} value={e.key}>
+                    {e.label}
+                    {e.usesColor ? " (uses the colour)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mb-3">
+              <label htmlFor="eg-title-fx" className="label">
+                Title effect
+              </label>
+              <select id="eg-title-fx" name="titleEffect" className="input" defaultValue={group.titleEffect ?? ""}>
+                <option value="">None</option>
+                {EFFECTS.map((e) => (
+                  <option key={e.key} value={e.key}>
+                    {e.label}
+                    {e.usesColor ? " (uses the colour)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mb-3 md:col-span-2">
+              <p className="label">Effect preview{group.color ? "" : " (with no colour set)"}</p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 rounded-md bg-[var(--panel-2)] p-3 text-sm">
+                {EFFECTS.map((e) => (
+                  <li key={e.key} className="flex flex-col">
+                    <span className={`font-bold ${effectClass(e.key)}`} style={groupColorStyle(group.color)} data-text={group.name || "Username"}>
+                      {group.name || "Username"}
+                    </span>
+                    <span className="muted text-xs">{e.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Field name="sortOrder" label="Display order" type="number" defaultValue={group.sortOrder} />
             <div className="mb-3 md:col-span-2">
               <label htmlFor="eg-badge" className="label">

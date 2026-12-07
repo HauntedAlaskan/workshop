@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Group } from "@/db/schema";
+import { effectClass } from "@/lib/effects";
 
 export type GroupMap = Map<number, Group>;
 
@@ -7,13 +9,33 @@ export function groupStyleClass(g?: Pick<Group, "styleBold" | "styleItalic"> | n
   return `${g?.styleBold ? "font-bold" : ""} ${g?.styleItalic ? "italic" : ""}`;
 }
 
-/** Username styled with the user's display group (color/bold/italic). */
+/** Inline style for a group colour, also exposed as --fx-color for effects that use it. */
+export function groupColorStyle(color: string | null | undefined): CSSProperties | undefined {
+  return color ? ({ color, "--fx-color": color } as CSSProperties) : undefined;
+}
+
+/** Username styled with the user's display group (colour, bold, italic and name effect). */
 export function UserLink({ id, username, group, className = "" }: { id: number | null | undefined; username: string | null | undefined; group?: Group | null; className?: string }) {
   if (!id || !username) return <span className="muted">Guest</span>;
   return (
-    <Link href={`/user/${id}`} className={`hover:underline ${groupStyleClass(group)} ${className}`} style={group?.color ? { color: group.color } : undefined}>
+    <Link
+      href={`/user/${id}`}
+      className={`hover:underline ${groupStyleClass(group)} ${effectClass(group?.nameEffect)} ${className}`}
+      style={groupColorStyle(group?.color)}
+      data-text={username}
+    >
       {username}
     </Link>
+  );
+}
+
+/** A member title (custom or from the group) with the group's title effect. */
+export function TitleText({ text, group, className = "" }: { text: string; group?: Pick<Group, "color" | "titleEffect"> | null; className?: string }) {
+  const fx = effectClass(group?.titleEffect);
+  return (
+    <span className={`${fx} ${className}`} style={fx ? groupColorStyle(group?.color) : undefined} data-text={text}>
+      {text}
+    </span>
   );
 }
 
@@ -48,7 +70,7 @@ export function GroupBadge({ group }: { group: Group }) {
   if (!group.userTitle) return null;
   return (
     <span className="badge" style={{ background: group.color ? `${group.color}22` : "var(--panel-2)", color: group.color || "var(--muted)" }}>
-      {group.userTitle}
+      <TitleText text={group.userTitle} group={group} />
     </span>
   );
 }

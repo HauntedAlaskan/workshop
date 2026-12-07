@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ShoutView } from "@/server/services/shoutbox";
+import { effectClass } from "@/lib/effects";
+import { groupColorStyle } from "./user";
 import { Time } from "./time";
 
 type Msg = { type: "shout"; shout: ShoutView } | { type: "delete"; id: number };
@@ -126,7 +128,7 @@ export function Shoutbox({
               <Time ts={s.createdAt} />
             </span>
             <span className="min-w-0">
-              <a href={`/user/${s.userId}`} className={`${s.bold ? "font-bold" : "font-semibold"} ${s.italic ? "italic" : ""} hover:underline`} style={s.color ? { color: s.color } : undefined}>
+              <a href={`/user/${s.userId}`} className={`${s.bold ? "font-bold" : "font-semibold"} ${s.italic ? "italic" : ""} ${effectClass(s.effect)} hover:underline`} style={groupColorStyle(s.color)} data-text={s.username}>
                 {s.username}
               </a>
               : <span className="bbcode" dangerouslySetInnerHTML={{ __html: s.html }} />
