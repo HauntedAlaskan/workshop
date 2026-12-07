@@ -36,7 +36,7 @@ import { indexPostStmt, reindexPost, setIndexedTitle } from "./search";
 
 type UserViewer = Viewer & { user: User };
 
-/* ─────────────── Guards ─────────────── */
+// Guards
 
 export function assertCanPost(ctx: Ctx, viewer: Viewer, settings: SiteSettings): asserts viewer is UserViewer {
   if (!viewer.user) throw new AppError("You need to be logged in to post.", 401);
@@ -76,7 +76,7 @@ function needsApproval(viewer: UserViewer, settings: SiteSettings) {
   return !isStaff(viewer) && viewer.user.approvedPostCount < settings.newUserApprovalPosts;
 }
 
-/** Users (from `userIds`) who can read the forum — used to avoid leaking private forums via notifications. */
+/** Users (from `userIds`) who can read the forum. Used to avoid leaking private forums via notifications. */
 export async function filterForumReaders(ctx: Ctx, userIds: number[], forumId: number): Promise<number[]> {
   const ids = [...new Set(userIds)].slice(0, 300);
   if (!ids.length) return [];
@@ -92,7 +92,7 @@ export async function filterForumReaders(ctx: Ctx, userIds: number[], forumId: n
   return out;
 }
 
-/* ─────────────── Attachments ─────────────── */
+// Attachments
 
 async function claimAttachments(ctx: Ctx, userId: number, postId: number, ids: number[], settings: SiteSettings) {
   const clean = [...new Set(ids.filter((n) => Number.isInteger(n) && n > 0))];
@@ -114,7 +114,7 @@ function parseIds(v: unknown): number[] {
   return [];
 }
 
-/* ─────────────── Publishing effects ─────────────── */
+// Publishing effects
 
 /**
  * Side effects when a post becomes visible (on creation, or later on approval): counters,
@@ -156,7 +156,7 @@ export async function publishEffects(ctx: Ctx, post: Post, thread: Thread, isFir
   }
 }
 
-/* ─────────────── Create ─────────────── */
+// Create
 
 export interface NewThreadInput {
   forumId: number;
@@ -257,7 +257,7 @@ export async function createReply(ctx: Ctx, viewer: Viewer, access: ForumAccess,
   return { post, pending };
 }
 
-/* ─────────────── Edit / delete ─────────────── */
+// Edit / delete
 
 export async function loadPostContext(ctx: Ctx, postId: number) {
   const row = await ctx.db
@@ -382,7 +382,7 @@ export async function revokeCredits(ctx: Ctx, userId: number, amount: number, no
   if (take > 0) await runBatch(ctx.db, [...creditStmts(ctx, userId, -take, "admin", note)]);
 }
 
-/* ─────────────── Reading ─────────────── */
+// Reading
 
 export function rankFor(allRanks: { title: string; minPosts: number; stars: number; color: string }[], postCount: number) {
   let best: (typeof allRanks)[number] | null = null;
@@ -608,7 +608,7 @@ export async function postEditHistory(ctx: Ctx, viewer: Viewer, postId: number) 
   return { ...row, edits };
 }
 
-/* ─────────────── Reactions ─────────────── */
+// Reactions
 
 export async function toggleReaction(ctx: Ctx, viewer: Viewer, access: ForumAccess, postId: number, reaction: string) {
   if (!viewer.user || viewer.perms.isBanned) throw new AppError("You need to be logged in.", 401);
@@ -653,7 +653,7 @@ export async function toggleReaction(ctx: Ctx, viewer: Viewer, access: ForumAcce
   return result;
 }
 
-/* ─────────────── Forum listing ─────────────── */
+// Forum listing
 
 export async function listForumThreads(ctx: Ctx, viewer: Viewer, forumId: number, page: number, perPage: number) {
   const staff = isStaff(viewer);

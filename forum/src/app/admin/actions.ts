@@ -20,7 +20,7 @@ const file = (form: FormData, key: string) => {
   return f instanceof File && f.size > 0 ? f : null;
 };
 
-/* ─────────────── Structure ─────────────── */
+// Structure
 
 export async function saveCategoryAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {
@@ -83,7 +83,7 @@ export async function deletePrefixAction(_: FormState, form: FormData): Promise<
   return action(form, async ({ ctx, viewer }) => void (await S.deletePrefix(ctx, viewer, idSchema.parse(str(form, "id")))));
 }
 
-/* ─────────────── Users & groups ─────────────── */
+// Users & groups
 
 export async function updateUserAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {
@@ -152,7 +152,7 @@ export async function deleteGroupAction(_: FormState, form: FormData): Promise<F
   return res;
 }
 
-/* ─────────────── Community config ─────────────── */
+// Community config
 
 export async function saveRankAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {
@@ -217,7 +217,7 @@ export async function deleteWordFilterAction(_: FormState, form: FormData): Prom
   return action(form, async ({ ctx, viewer }) => void (await C.deleteWordFilter(ctx, viewer, idSchema.parse(str(form, "id")))));
 }
 
-/* ─────────────── Settings & email ─────────────── */
+// Settings & email
 
 export async function saveSettingsAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {
@@ -243,7 +243,7 @@ export async function saveTemplateAction(_: FormState, form: FormData): Promise<
   });
 }
 
-/* ─────────────── Child safety (NCMEC) ─────────────── */
+// Child safety (NCMEC)
 
 export async function ncmecFiledAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {

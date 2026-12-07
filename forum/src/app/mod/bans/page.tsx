@@ -32,8 +32,8 @@ export default async function BansPage() {
               <div>
                 <Link className="font-semibold hover:underline" href={`/mod/users/${ban.userId}`}>
                   {username}
-                </Link>{" "}
-                — {ban.reason}
+                </Link>
+                : {ban.reason}
                 <div className="muted text-xs">
                   by {by ?? "system"} <Time ts={ban.createdAt} /> · {ban.expiresAt ? <>expires <Time ts={ban.expiresAt} mode="full" /></> : "permanent"}
                 </div>

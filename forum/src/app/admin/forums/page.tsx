@@ -39,7 +39,7 @@ export default async function AdminForumsPage() {
           <details>
             <summary className="card-head flex cursor-pointer items-center justify-between">
               <span id={`cat-${c.id}`}>
-                {c.title} <span className="muted text-xs font-normal">order {c.sortOrder} — click to edit</span>
+                {c.title} <span className="muted text-xs font-normal">order {c.sortOrder}, click to edit</span>
               </span>
             </summary>
             <div className="flex flex-wrap items-end gap-3 p-4">
@@ -54,7 +54,7 @@ export default async function AdminForumsPage() {
               </ActionForm>
               <ActionForm action={deleteCategoryAction} csrf={csrf} className="mb-3">
                 <input type="hidden" name="id" value={c.id} />
-                <SubmitButton className="btn btn-danger" confirm={`Delete category “${c.title}”? It must be empty.`}>
+                <SubmitButton className="btn btn-danger" confirm={`Delete category "${c.title}"? It must be empty.`}>
                   Delete
                 </SubmitButton>
               </ActionForm>
@@ -104,7 +104,7 @@ export default async function AdminForumsPage() {
                   <option value="">None (top level)</option>
                   {flat.map((f) => (
                     <option key={f.id} value={f.id}>
-                      {"— ".repeat(f.depth)}
+                      {"- ".repeat(f.depth)}
                       {f.title}
                     </option>
                   ))}

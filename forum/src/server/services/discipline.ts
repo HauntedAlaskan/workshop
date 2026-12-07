@@ -22,7 +22,7 @@ async function loadTarget(ctx: Ctx, viewer: StaffViewer, userId: number) {
   return target;
 }
 
-/* ─────────────── Warnings ─────────────── */
+// Warnings
 
 export const warnSchema = z.object({
   points: z.coerce.number().int().min(1, "At least 1 point.").max(100),
@@ -102,7 +102,7 @@ export async function listWarnings(ctx: Ctx, userId: number) {
     .orderBy(desc(warnings.createdAt));
 }
 
-/* ─────────────── Mutes ─────────────── */
+// Mutes
 
 const muteSchema = z.object({ hours: z.coerce.number().int().min(1).max(24 * 365), reason: z.string().trim().min(3, "Give a reason.").max(500) });
 
@@ -125,11 +125,11 @@ export async function unmuteUser(ctx: Ctx, viewer: Viewer, userId: number) {
   await runBatch(ctx.db, [ctx.db.update(users).set({ mutedUntil: null }).where(eq(users.id, userId)), auditStmt(ctx, viewer.user.id, "user.unmute", "user", userId)]);
 }
 
-/* ─────────────── Bans ─────────────── */
+// Bans
 
 const banSchema = z.object({ reason: z.string().trim().min(3, "Give a reason (it is shown to the member).").max(500), hours: z.coerce.number().int().min(0).max(24 * 3650) });
 
-/** Bans a member (hours = 0 → permanent). The member keeps read access and sees the reason. */
+/** Bans a member (hours = 0 means permanent). The member keeps read access and sees the reason. */
 export async function banUser(ctx: Ctx, viewer: Viewer, userId: number, input: unknown, skipTargetCheck = false) {
   requireMod(viewer);
   const target = skipTargetCheck ? (await ctx.db.select().from(users).where(eq(users.id, userId)).get())! : await loadTarget(ctx, viewer, userId);
@@ -172,7 +172,7 @@ export async function listBans(ctx: Ctx, activeOnly = true) {
     .limit(200);
 }
 
-/* ─────────────── Cron ─────────────── */
+// Cron
 
 /** Lifts expired bans and refreshes stored warning points as warnings expire. */
 export async function runDisciplineMaintenance(ctx: Ctx) {
@@ -195,7 +195,7 @@ export async function runDisciplineMaintenance(ctx: Ctx) {
   await ctx.db.update(users).set({ mutedUntil: null }).where(and(isNotNull(users.mutedUntil), lte(users.mutedUntil, now))).run();
 }
 
-/* ─────────────── IP logs (admins only) ─────────────── */
+// IP logs (admins only)
 
 export async function ipLookupForUser(ctx: Ctx, viewer: Viewer, userId: number) {
   requireAdmin(viewer);

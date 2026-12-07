@@ -222,7 +222,7 @@ export async function flagPost(ctx: Ctx, viewer: Viewer, access: ForumAccess, po
 
 async function alertAdmins(ctx: Ctx, caseId: number, actorId: number) {
   const admins = await ctx.db.select({ id: users.id, email: users.email }).from(users).where(and(eq(users.groupId, GROUP.ADMIN), isNull(users.deletedAt)));
-  const text = `Child-safety case #${caseId} needs to be reported to NCMEC. Open Admin CP → Child safety.`;
+  const text = `Child-safety case #${caseId} needs to be reported to NCMEC. Open Admin CP > Child safety.`;
   await notifyMany(
     ctx,
     admins.filter((a) => a.id !== actorId).map((a) => ({ userId: a.id, type: "moderation" as const, actorId, text })),
@@ -238,7 +238,7 @@ async function alertAdmins(ctx: Ctx, caseId: number, actorId: number) {
   }
 }
 
-/* ─────────────── Admin case handling ─────────────── */
+// Admin case handling
 
 export function parseEvidence(c: NcmecCase): NcmecEvidence {
   return JSON.parse(c.evidence) as NcmecEvidence;

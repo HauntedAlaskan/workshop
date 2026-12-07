@@ -14,7 +14,7 @@ const SECTIONS: { title: string; fields: Def[] }[] = [
     fields: [
       { key: "siteName", label: "Board name" },
       { key: "siteDescription", label: "Description", hint: "Shown on the index page and in search results." },
-      { key: "logoUrl", label: "Logo URL", hint: "Leave blank to show the board name. Use an https:// URL or a /files/… path." },
+      { key: "logoUrl", label: "Logo URL", hint: "Leave blank to show the board name. Use an https:// URL or a /files/... path." },
       { key: "accentColor", label: "Accent color", kind: "color" },
       { key: "registrationOpen", label: "Allow new registrations" },
       { key: "requireEmailVerification", label: "Require email verification before posting" },

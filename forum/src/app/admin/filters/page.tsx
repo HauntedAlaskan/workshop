@@ -14,7 +14,7 @@ export default async function AdminWordFiltersPage() {
     <>
       <h1 className="text-2xl font-bold">Word filters</h1>
       <p className="muted text-sm">
-        Whole words are replaced, ignoring case, in new posts, thread titles, private messages, signatures and shouts. Put <code>*</code> at the start or end to match part of a word, for example <code>spam*</code> also matches “spammer”.
+        Whole words are replaced, ignoring case, in new posts, thread titles, private messages, signatures and shouts. Put <code>*</code> at the start or end to match part of a word, for example <code>spam*</code> also matches "spammer".
       </p>
       <section className="card">
         <table className="w-full text-sm">

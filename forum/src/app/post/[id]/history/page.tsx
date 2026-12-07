@@ -37,7 +37,7 @@ export default async function PostHistoryPage({ params }: { params: Promise<{ id
         <section key={edit.id} className="card">
           <h2 className="card-head text-sm">
             Before edit by {username ?? "unknown"} on <Time ts={edit.createdAt} mode="full" />
-            {edit.reason && <span className="muted font-normal"> — “{edit.reason}”</span>}
+            {edit.reason && <span className="muted font-normal">: &quot;{edit.reason}&quot;</span>}
           </h2>
           <pre className="whitespace-pre-wrap break-words p-4 font-mono text-xs">{edit.oldContent}</pre>
         </section>

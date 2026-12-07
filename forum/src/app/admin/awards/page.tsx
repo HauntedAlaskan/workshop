@@ -45,7 +45,7 @@ export default async function AdminAwardsPage() {
               </span>
               <ActionForm action={deleteAwardAction} csrf={csrf}>
                 <input type="hidden" name="id" value={a.id} />
-                <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete award “${a.name}”? It is removed from every holder.`}>
+                <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete award "${a.name}"? It is removed from every holder.`}>
                   Delete
                 </SubmitButton>
               </ActionForm>

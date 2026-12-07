@@ -47,7 +47,7 @@ export default async function SubscriptionsPage() {
             </li>
           );
         })}
-        {rows.length === 0 && <li className="muted p-6 text-center">You are not following any threads. Use “Follow thread” on a thread to add it.</li>}
+        {rows.length === 0 && <li className="muted p-6 text-center">You are not following any threads. Use "Follow thread" on a thread to add it.</li>}
       </ul>
     </section>
   );

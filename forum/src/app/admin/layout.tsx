@@ -36,7 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           ))}
           <li>
             <Link href="/mod" className="block rounded px-3 py-1.5 text-sm hover:bg-[var(--panel-2)]">
-              Mod CP →
+              Mod CP
             </Link>
           </li>
         </ul>

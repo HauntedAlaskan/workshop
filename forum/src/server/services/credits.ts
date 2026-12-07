@@ -31,7 +31,7 @@ export async function transferCredits(ctx: Ctx, viewer: Viewer, settings: SiteSe
   const data = transferSchema.parse(input);
   if (data.amount < settings.creditTransferMin) throw new AppError(`The minimum transfer is ${settings.creditTransferMin} credits.`);
   const to = await ctx.db.select().from(users).where(and(eq(users.usernameLower, data.to.toLowerCase()), isNull(users.deletedAt))).get();
-  if (!to) throw new NotFoundError(`No member named “${data.to}”.`);
+  if (!to) throw new NotFoundError(`No member named "${data.to}".`);
   if (to.id === me.id) throw new AppError("You cannot send credits to yourself.");
   await enforce(ctx.env.KV, `credits:transfer:${me.id}`, CREDIT_RATE.transfersPerHour, 3600, ctx.now());
   try {
@@ -44,7 +44,7 @@ export async function transferCredits(ctx: Ctx, viewer: Viewer, settings: SiteSe
     if (isInsufficientFunds(e)) throw new AppError("You do not have enough credits.");
     throw e;
   }
-  await notify(ctx, { userId: to.id, type: "credits", actorId: me.id, text: `${me.username} sent you ${data.amount} credits${data.note ? `: “${data.note.slice(0, 100)}”` : "."}` });
+  await notify(ctx, { userId: to.id, type: "credits", actorId: me.id, text: `${me.username} sent you ${data.amount} credits${data.note ? `: "${data.note.slice(0, 100)}"` : "."}` });
   return { to, amount: data.amount };
 }
 

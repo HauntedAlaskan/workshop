@@ -13,7 +13,7 @@ import {
 const ts = (name: string) => integer(name);
 const bool = (name: string) => integer(name, { mode: "boolean" });
 
-/* ───────────────────────────── Groups & users ───────────────────────────── */
+// Groups & users
 
 export const groups = sqliteTable("groups", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -170,7 +170,7 @@ export const ranks = sqliteTable("ranks", {
   color: text("color").notNull().default(""),
 });
 
-/* ───────────────────────────── Forum structure ───────────────────────────── */
+// Forum structure
 
 export const categories = sqliteTable("categories", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -349,7 +349,7 @@ export const threadSubscriptions = sqliteTable(
   (t) => [primaryKey({ columns: [t.userId, t.threadId] }), index("subs_thread_idx").on(t.threadId)],
 );
 
-/* ───────────────────────────── Community ───────────────────────────── */
+// Community
 
 export const reputation = sqliteTable(
   "reputation",
@@ -429,7 +429,7 @@ export const userAwards = sqliteTable(
   (t) => [index("user_awards_user_idx").on(t.userId)],
 );
 
-/* ───────────────────────────── Messaging & notifications ───────────────────────────── */
+// Messaging & notifications
 
 export const conversations = sqliteTable("conversations", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -513,7 +513,7 @@ export const presence = sqliteTable(
   (t) => [index("presence_updated_idx").on(t.updatedAt), index("presence_location_idx").on(t.location)],
 );
 
-/* ───────────────────────────── Moderation ───────────────────────────── */
+// Moderation
 
 export const reports = sqliteTable(
   "reports",
@@ -626,7 +626,7 @@ export const wordFilters = sqliteTable("word_filters", {
   replacement: text("replacement").notNull().default("****"),
 });
 
-/* ───────────────────────────── Site config ───────────────────────────── */
+// Site config
 
 export const settings = sqliteTable("settings", {
   key: text("key").primaryKey(),

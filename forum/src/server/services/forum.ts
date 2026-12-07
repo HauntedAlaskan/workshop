@@ -67,7 +67,7 @@ export function requireForumRead(access: ForumAccess, forumId: number) {
   return p;
 }
 
-/* ─────────────── Counters ─────────────── */
+// Counters
 
 /** Recomputes a thread's reply count and last-post fields from its visible posts. */
 export async function recountThread(ctx: Ctx, threadId: number) {
@@ -132,13 +132,13 @@ export async function recountUser(ctx: Ctx, userId: number) {
   await ctx.db.update(users).set({ postCount: p?.c ?? 0, threadCount: t?.c ?? 0 }).where(eq(users.id, userId)).run();
 }
 
-/* ─────────────── Read tracking ─────────────── */
+// Read tracking
 
 export function readCutoff(user: Pick<User, "markAllReadAt" | "createdAt">) {
   return Math.max(user.markAllReadAt ?? 0, user.createdAt);
 }
 
-/** Map of forumId → number of unread threads for the user. */
+/** Map of forumId to number of unread threads for the user. */
 export async function unreadByForum(ctx: Ctx, user: User): Promise<Map<number, number>> {
   const cutoff = readCutoff(user);
   const rows = await ctx.db.all<{ forum_id: number; c: number }>(sql`

@@ -157,7 +157,7 @@ describe("email digests", () => {
     expect(await runDigests(ctx)).toBe(1);
     const mail = await lastDevMail(ctx);
     expect(mail?.to).toBe(follower.email);
-    expect(mail?.body).toContain("Public news — 2 new posts");
+    expect(mail?.body).toContain("Public news: 2 new posts");
     expect(mail?.body).not.toContain("Staff secrets");
     expect((await reload(ctx, follower.id)).lastDigestAt).toBe(ctx.now());
     expect(await runDigests(ctx)).toBe(0); // not due again yet

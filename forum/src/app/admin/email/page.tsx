@@ -22,7 +22,7 @@ export default async function AdminEmailPage() {
     <>
       <h1 className="text-2xl font-bold">Email templates</h1>
       <p className="muted text-sm">
-        Plain-text templates; an HTML version is generated automatically. Variables are written as <code>{"{{name}}"}</code>. “Send test” emails the text in the form to your own
+        Plain-text templates; an HTML version is generated automatically. Variables are written as <code>{"{{name}}"}</code>. "Send test" emails the text in the form to your own
         address with sample values.
         {!configured && " Email sending is not configured: in development, mail is shown at /dev/mail; in production, sending fails until the email secrets are set."}
       </p>

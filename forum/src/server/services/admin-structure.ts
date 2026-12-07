@@ -10,7 +10,7 @@ import { auditStmt } from "../audit";
 import { recountForum } from "./forum";
 import { requireAdmin } from "./moderation";
 
-/* ─────────────── Categories ─────────────── */
+// Categories
 
 const categorySchema = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(80),
@@ -39,7 +39,7 @@ export async function deleteCategory(ctx: Ctx, viewer: Viewer, id: number) {
   await runBatch(ctx.db, [ctx.db.delete(categories).where(eq(categories.id, id)), auditStmt(ctx, viewer.user!.id, "admin.category.delete", "category", id)]);
 }
 
-/* ─────────────── Forums ─────────────── */
+// Forums
 
 const forumSchema = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(80),
@@ -137,7 +137,7 @@ export async function listStructure(ctx: Ctx) {
   return { categories: cats, forums: fs };
 }
 
-/* ─────────────── Permissions matrix ─────────────── */
+// Permissions matrix
 
 /** "inherit" removes the row; otherwise the row is written with the given flags. */
 export const permCellSchema = z.object({
@@ -183,7 +183,7 @@ export function parsePermForm(form: FormData, groupIds: number[]) {
   return out;
 }
 
-/* ─────────────── Thread prefixes ─────────────── */
+// Thread prefixes
 
 const prefixSchema = z.object({
   name: z.string().trim().min(1, "Enter a name.").max(30),

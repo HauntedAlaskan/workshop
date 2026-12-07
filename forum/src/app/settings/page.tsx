@@ -42,7 +42,7 @@ export default async function ProfileSettingsPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Profile</h1>
         <Link className="link text-sm" href={`/user/${u.id}`}>
-          View your profile →
+          View your profile
         </Link>
       </div>
 

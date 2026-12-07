@@ -57,7 +57,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               </p>
             )}
             {target.excerpt && <blockquote className="mt-2 whitespace-pre-wrap break-words rounded bg-[var(--panel-2)] p-2">{toPlainText(target.excerpt, { keepQuotes: true }).slice(0, 600)}</blockquote>}
-            {report.details && <p className="mt-2 break-words">“{report.details}”</p>}
+            {report.details && <p className="mt-2 break-words">"{report.details}"</p>}
             {status === "open" ? (
               <div className="mt-3 flex flex-wrap items-end gap-2">
                 <ActionForm action={closeReportsAction} csrf={csrf} className="flex flex-wrap items-end gap-2">
@@ -98,8 +98,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               </div>
             ) : (
               <p className="muted mt-2 text-xs">
-                {report.status} by {handler ?? "—"} <Time ts={report.handledAt} />
-                {report.resolutionNote && ` — ${report.resolutionNote}`}
+                {report.status} by {handler ?? "unknown"} <Time ts={report.handledAt} />
+                {report.resolutionNote && `: ${report.resolutionNote}`}
               </p>
             )}
           </li>

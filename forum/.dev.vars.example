@@ -15,7 +15,7 @@ SITE_URL=http://localhost:8787
 # Generate with: openssl rand -base64 48
 SESSION_SECRET=replace-with-at-least-32-random-characters
 
-# Cloudflare account id (dashboard → Workers & Pages → right sidebar). Used for the Email Service REST API.
+# Cloudflare account id (dashboard > Workers & Pages > right sidebar). Used for the Email Service REST API.
 CLOUDFLARE_ACCOUNT_ID=
 
 # API token with the "Email Sending: Edit" permission, sent as `Authorization: Bearer <token>` to
@@ -27,7 +27,7 @@ EMAIL_FROM=
 # Optional display name for the sender, e.g. "Haunted Forum"
 EMAIL_FROM_NAME=
 
-# Cloudflare Turnstile widget keys (dashboard → Turnstile → Add widget).
+# Cloudflare Turnstile widget keys (dashboard > Turnstile > Add widget).
 # The site key is public (rendered in pages); the secret key is used for server-side verification.
 # Testing keys that always pass: site 1x00000000000000000000AA / secret 1x0000000000000000000000000000000AA
 TURNSTILE_SITE_KEY=

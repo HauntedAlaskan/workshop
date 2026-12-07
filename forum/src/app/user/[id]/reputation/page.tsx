@@ -43,7 +43,7 @@ export default async function ReputationPage({ params, searchParams }: { params:
         <Avatar user={user} size={64} />
         <div className="flex-1">
           <h1 className="text-xl font-bold">
-            <UserLink id={user.id} username={user.username} group={groups.get(user.groupId)} />’s reputation
+            <UserLink id={user.id} username={user.username} group={groups.get(user.groupId)} />'s reputation
           </h1>
           <p className="text-sm">
             Total: <strong className={user.reputation > 0 ? "text-green-500" : user.reputation < 0 ? "text-red-500" : ""}>{user.reputation}</strong> ·{" "}

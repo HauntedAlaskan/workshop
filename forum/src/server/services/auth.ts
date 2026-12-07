@@ -61,7 +61,7 @@ export async function findUserByLogin(ctx: Ctx, identifier: string): Promise<Use
     .get();
 }
 
-/* ─────────────── Registration & verification ─────────────── */
+// Registration & verification
 
 export async function register(ctx: Ctx, input: unknown) {
   const settings = await getSettings(ctx);
@@ -135,7 +135,7 @@ export async function verifyEmail(ctx: Ctx, token: string) {
   return user;
 }
 
-/* ─────────────── Login / 2FA / logout ─────────────── */
+// Login / 2FA / logout
 
 export type LoginResult = { token: string; mfaRequired: boolean; user: User };
 
@@ -189,7 +189,7 @@ async function useBackupCode(ctx: Ctx, userId: number, code: string) {
   return res.meta.changes > 0;
 }
 
-/* ─────────────── Password reset ─────────────── */
+// Password reset
 
 export async function requestPasswordReset(ctx: Ctx, emailInput: unknown) {
   const email = emailSchema.parse(emailInput).toLowerCase();
@@ -216,7 +216,7 @@ export async function resetPassword(ctx: Ctx, token: string, passwordInput: unkn
   await runBatch(ctx.db, [auditStmt(ctx, row.userId, "user.password_reset", "user", row.userId)]);
 }
 
-/* ─────────────── Account settings ─────────────── */
+// Account settings
 
 async function requirePassword(ctx: Ctx, user: User, password: string) {
   await enforce(ctx.env.KV, `reauth:${user.id}`, 10, 15 * MIN, ctx.now());
@@ -308,7 +308,7 @@ export async function anonymizeUser(ctx: Ctx, userId: number, actorId: number) {
   ]);
 }
 
-/* ─────────────── TOTP 2FA management ─────────────── */
+// TOTP 2FA management
 
 export async function beginTotpSetup(ctx: Ctx, user: User, issuer: string) {
   if (user.totpEnabled) throw new AppError("Two-factor authentication is already enabled.");

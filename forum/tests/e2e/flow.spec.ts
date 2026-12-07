@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Full member journey on a fresh board:
- * register → verify email (dev mailbox) → start a thread → second member replies → private message.
+ * register, verify email (dev mailbox), start a thread, second member replies, private message.
  */
 
 const run = Date.now().toString(36).slice(-6);
@@ -46,7 +46,7 @@ async function login(page: Page, u: typeof alice) {
   await page.waitForURL((url) => !url.pathname.startsWith("/login"));
 }
 
-test("register → verify → post → reply → private message", async ({ page }) => {
+test("register, verify, post, reply, private message", async ({ page }) => {
   const title = `Hello from ${alice.username}`;
 
   // 1. Alice registers and verifies her email.

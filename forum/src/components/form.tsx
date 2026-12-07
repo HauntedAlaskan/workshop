@@ -171,7 +171,7 @@ export function SubmitButton({ children, className = "btn btn-primary", name, va
         if (confirm && !window.confirm(confirm)) e.preventDefault();
       }}
     >
-      {pending ? "Working…" : children}
+      {pending ? "Working..." : children}
     </button>
   );
 }

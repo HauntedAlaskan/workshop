@@ -52,7 +52,7 @@ async function deliver(ctx: Ctx, me: User, conversationId: number, subject: stri
       sendTemplate(ctx, "notification", r.email, {
         username: r.username,
         title: `New message from ${me.username}`,
-        message: `${me.username} sent you a private message: “${subject}”.`,
+        message: `${me.username} sent you a private message: "${subject}".`,
         link: `${siteUrl(ctx)}/messages/${conversationId}`,
       }).catch((e) => console.error("pm email failed", e)),
     );
@@ -72,7 +72,7 @@ export async function startConversation(ctx: Ctx, viewer: Viewer, settings: Site
   if (names.length > settings.maxPmRecipients) throw new AppError(`You can message at most ${settings.maxPmRecipients} people at once.`, 400);
   const found = names.length ? await ctx.db.select().from(users).where(and(inArray(users.usernameLower, names), isNull(users.deletedAt))) : [];
   const missing = names.filter((n) => !found.some((u) => u.usernameLower === n));
-  if (missing.length) throw new AppError(`No member named ${missing.map((m) => `“${m}”`).join(", ")}.`);
+  if (missing.length) throw new AppError(`No member named ${missing.map((m) => `"${m}"`).join(", ")}.`);
   const recipients = found.filter((u) => u.id !== me.id);
   if (!recipients.length) throw new AppError("You cannot send a message only to yourself.");
   const staff = viewer.perms.isModerator || viewer.perms.isAdmin;
@@ -237,13 +237,13 @@ export async function markAllConversationsRead(ctx: Ctx, userId: number) {
   await ctx.db.update(conversationParticipants).set({ lastReadAt: ctx.now() }).where(eq(conversationParticipants.userId, userId)).run();
 }
 
-/* ───────────── Blocking ───────────── */
+// Blocking
 
 export async function blockUser(ctx: Ctx, viewer: Viewer, username: string) {
   const me = viewer.user;
   if (!me) throw new AppError("You need to be logged in.", 401);
   const target = await ctx.db.select().from(users).where(and(eq(users.usernameLower, username.trim().toLowerCase()), isNull(users.deletedAt))).get();
-  if (!target) throw new NotFoundError(`No member named “${username}”.`);
+  if (!target) throw new NotFoundError(`No member named "${username}".`);
   if (target.id === me.id) throw new AppError("You cannot block yourself.");
   const existing = await ctx.db.select({ n: count() }).from(userBlocks).where(eq(userBlocks.userId, me.id)).get();
   if ((existing?.n ?? 0) >= 500) throw new AppError("You have blocked too many members.");

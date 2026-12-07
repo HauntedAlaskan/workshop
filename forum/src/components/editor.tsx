@@ -172,7 +172,7 @@ export function BBEditor({
             title="Link"
             aria-label="Insert link"
             onClick={() => {
-              const url = window.prompt("Link URL (https://…)");
+              const url = window.prompt("Link URL (https://...)");
               if (url) insert(`[url=${url}]`, "[/url]", "link text");
             }}
           >
@@ -184,7 +184,7 @@ export function BBEditor({
             title="Image"
             aria-label="Insert image"
             onClick={() => {
-              const url = window.prompt("Image URL (https://…)");
+              const url = window.prompt("Image URL (https://...)");
               if (url) insert(`[img]${url}[/img]`);
             }}
           >
@@ -250,7 +250,7 @@ export function BBEditor({
         />
         {tab === "preview" && (
           <div className="bbcode min-h-40 p-3 text-sm" aria-live="polite">
-            {busy ? <span className="muted">Rendering…</span> : <div dangerouslySetInnerHTML={{ __html: preview || '<span class="muted">Nothing to preview.</span>' }} />}
+            {busy ? <span className="muted">Rendering...</span> : <div dangerouslySetInnerHTML={{ __html: preview || '<span class="muted">Nothing to preview.</span>' }} />}
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] px-3 py-1.5 text-xs muted">

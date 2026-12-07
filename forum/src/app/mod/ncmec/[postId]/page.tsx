@@ -12,8 +12,8 @@ import { ncmecFlagAction } from "../../actions";
 export const metadata = { title: "Escalate to NCMEC" };
 
 /**
- * Confirmation step before a moderator escalates a post as apparent CSAM. Deliberately shows no
- * post content: the moderator has already seen it, and nobody should need to look at it again.
+ * Confirmation step before a moderator escalates a post as apparent CSAM. Shows no post content
+ * on purpose: the moderator has already seen it, and nobody should need to look at it again.
  */
 export default async function NcmecFlagPage({ params }: { params: Promise<{ postId: string }> }) {
   const viewer = await requireStaff();
@@ -41,7 +41,7 @@ export default async function NcmecFlagPage({ params }: { params: Promise<{ post
           Post
         </h2>
         <p>
-          Post #{row.post.id} by <strong>{row.author ?? "deleted user"}</strong> in “{held ? "[hidden]" : row.thread.title}”, posted <Time ts={row.post.createdAt} />.
+          Post #{row.post.id} by <strong>{row.author ?? "deleted user"}</strong> in "{held ? "[hidden]" : row.thread.title}", posted <Time ts={row.post.createdAt} />.
           {files > 0 && ` ${files} attached file${files === 1 ? "" : "s"}.`}
         </p>
       </section>

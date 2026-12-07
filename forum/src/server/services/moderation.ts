@@ -45,7 +45,7 @@ async function recountAll(ctx: Ctx, threadIds: number[], forumIds: number[], use
   for (const u of new Set(userIds)) await recountUser(ctx, u);
 }
 
-/* ─────────────── Thread flags ─────────────── */
+// Thread flags
 
 export type ThreadFlag = "lock" | "unlock" | "stick" | "unstick" | "announce" | "unannounce";
 
@@ -72,7 +72,7 @@ export async function setThreadPrefixAndTitle(ctx: Ctx, viewer: Viewer, access: 
   if (t.firstPostId) await setIndexedTitle(ctx, t.firstPostId, clean);
 }
 
-/* ─────────────── Move / merge / split ─────────────── */
+// Move / merge / split
 
 export async function moveThreads(ctx: Ctx, viewer: Viewer, access: ForumAccess, threadIds: number[], toForumId: number) {
   requireMod(viewer);
@@ -160,7 +160,7 @@ export async function splitThread(ctx: Ctx, viewer: Viewer, access: ForumAccess,
   return created;
 }
 
-/* ─────────────── Delete / restore / approve ─────────────── */
+// Delete / restore / approve
 
 export async function softDeleteThreads(ctx: Ctx, viewer: Viewer, access: ForumAccess, threadIds: number[], reason = "") {
   requireMod(viewer);
@@ -257,7 +257,7 @@ export async function approvePosts(ctx: Ctx, viewer: Viewer, access: ForumAccess
     await runBatch(ctx.db, stmts);
     const thread: Thread = isFirst ? { ...r.thread, status: "visible" } : r.thread;
     await publishEffects(ctx, { ...r.post, status: "visible" }, thread, isFirst);
-    await notify(ctx, { userId: r.post.userId, type: "moderation", actorId: viewer.user.id, postId: r.post.id, threadId: r.thread.id, text: `Your ${isFirst ? "thread" : "post"} in “${r.thread.title}” was approved.` });
+    await notify(ctx, { userId: r.post.userId, type: "moderation", actorId: viewer.user.id, postId: r.post.id, threadId: r.thread.id, text: `Your ${isFirst ? "thread" : "post"} in "${r.thread.title}" was approved.` });
   }
   return rows.length;
 }
@@ -269,7 +269,7 @@ export async function rejectPosts(ctx: Ctx, viewer: Viewer, access: ForumAccess,
   if (!rows.length) return 0;
   await softDeletePosts(ctx, viewer, access, rows.map((r) => r.post.id), reason || "Rejected in moderation queue");
   for (const r of rows) {
-    await notify(ctx, { userId: r.post.userId, type: "moderation", actorId: viewer.user.id, threadId: r.thread.id, text: `Your ${r.thread.firstPostId === r.post.id ? "thread" : "post"} in “${r.thread.title}” was not approved.${reason ? ` Reason: ${reason}` : ""}` });
+    await notify(ctx, { userId: r.post.userId, type: "moderation", actorId: viewer.user.id, threadId: r.thread.id, text: `Your ${r.thread.firstPostId === r.post.id ? "thread" : "post"} in "${r.thread.title}" was not approved.${reason ? ` Reason: ${reason}` : ""}` });
   }
   return rows.length;
 }
@@ -295,7 +295,7 @@ export async function purgePosts(ctx: Ctx, viewer: Viewer, access: ForumAccess, 
   return rows.length;
 }
 
-/* ─────────────── Queues ─────────────── */
+// Queues
 
 export async function pendingQueue(ctx: Ctx, access: ForumAccess, limit = 100) {
   const rows = await ctx.db

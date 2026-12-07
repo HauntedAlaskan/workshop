@@ -36,7 +36,7 @@ export async function digestItems(ctx: Ctx, userId: number, since: number) {
 
 export function formatDigest(ctx: Ctx, items: Awaited<ReturnType<typeof digestItems>>) {
   return items
-    .map((i) => `• ${i.title} — ${i.n} new ${i.n === 1 ? "post" : "posts"}${i.last_user ? ` (latest by ${i.last_user})` : ""}\n  ${siteUrl(ctx)}/post/${i.first_new}`)
+    .map((i) => `• ${i.title}: ${i.n} new ${i.n === 1 ? "post" : "posts"}${i.last_user ? ` (latest by ${i.last_user})` : ""}\n  ${siteUrl(ctx)}/post/${i.first_new}`)
     .join("\n\n");
 }
 

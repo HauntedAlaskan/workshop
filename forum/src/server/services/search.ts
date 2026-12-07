@@ -89,7 +89,7 @@ export async function searchPosts(ctx: Ctx, f: SearchFilters): Promise<{ hits: S
     snip: string;
   }>(sql`
     SELECT p.id AS post_id, p.thread_id, t.title, p.forum_id, p.user_id, p.created_at,
-           ${match ? sql`snippet(search_index, 1, '[[[', ']]]', '…', 24)` : sql`substr(search_index.body, 1, 200)`} AS snip
+           ${match ? sql`snippet(search_index, 1, '[[[', ']]]', '...', 24)` : sql`substr(search_index.body, 1, 200)`} AS snip
     FROM search_index
     JOIN posts p ON p.id = search_index.rowid
     JOIN threads t ON t.id = p.thread_id

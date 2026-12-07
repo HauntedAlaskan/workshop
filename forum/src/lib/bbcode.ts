@@ -1,5 +1,5 @@
 /**
- * BBCode → HTML. The source is parsed into a tree and HTML is generated from the tree, so every
+ * BBCode to HTML. The source is parsed into a tree and HTML is generated from the tree, so every
  * byte of user text is escaped and only whitelisted tags/attributes are ever emitted. Unknown or
  * unbalanced tags are rendered as literal text. URLs, colors and sizes are validated against
  * strict allow-lists before being placed in attributes.
@@ -14,7 +14,7 @@ export type BBNode = { type: "text"; text: string } | { type: "tag"; name: TagNa
 const TOKEN_RE = /\[(\/?)([a-z]+|\*)(?:=([^\]\n]{0,256}))?\]/gi;
 const MAX_DEPTH = 40;
 
-/* ─────────────── Parsing ─────────────── */
+// Parsing
 
 export function parseBBCode(src: string): BBNode[] {
   const root: BBNode & { type: "tag" } = { type: "tag", name: "b", arg: null, children: [], openRaw: "", closed: true };
@@ -126,7 +126,7 @@ export function parseBBCode(src: string): BBNode[] {
   return unwrap(root.children);
 }
 
-/* ─────────────── Helpers ─────────────── */
+// Helpers
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -186,7 +186,7 @@ function textOf(nodes: BBNode[]): string {
 const URL_RE = /\bhttps?:\/\/[^\s<>"'`\[\]]+[^\s<>"'`\[\].,;:!?)]/gi;
 const MENTION_RE = /(^|[\s(])@([A-Za-z0-9][A-Za-z0-9_.-]{0,21}[A-Za-z0-9_])(?=$|[\s.,;:!?)])/g;
 
-/* ─────────────── Rendering ─────────────── */
+// Rendering
 
 export interface RenderOptions {
   /** Whether [hide] content is shown to this viewer. If false, hidden content is never emitted. */
@@ -282,7 +282,7 @@ function renderNode(n: BBNode, opts: RenderOptions, st: RenderState): string {
     }
     case "quote": {
       const maxDepth = opts.maxQuoteDepth ?? 4;
-      if (st.quoteDepth >= maxDepth) return `<blockquote><cite>…</cite></blockquote>`;
+      if (st.quoteDepth >= maxDepth) return `<blockquote><cite>...</cite></blockquote>`;
       const { name, pid } = parseQuoteArg(n.arg);
       let cite = "";
       if (name) {
@@ -300,7 +300,7 @@ function renderNode(n: BBNode, opts: RenderOptions, st: RenderState): string {
       return `<details class="spoiler"><summary>${title}</summary>${renderNodes(trimBlock(n.children), opts, st)}</details>`;
     }
     case "hide":
-      if (!opts.canSeeHidden) return `<div class="hide-locked" role="note">🔒 Hidden content — reply to this thread to see it.</div>`;
+      if (!opts.canSeeHidden) return `<div class="hide-locked" role="note">🔒 Hidden content. Reply to this thread to see it.</div>`;
       return `<div class="hide-box"><div class="text-xs muted mb-1">🔓 Hidden content (visible because you replied)</div>${renderNodes(trimBlock(n.children), opts, st)}</div>`;
     case "size": {
       const size = Number(n.arg);
@@ -333,7 +333,7 @@ export function renderBBCode(src: string, opts: RenderOptions): string {
   return renderNodes(parseBBCode(src), opts, { inLink: false, quoteDepth: 0 });
 }
 
-/* ─────────────── Source transforms & analysis ─────────────── */
+// Source transforms & analysis
 
 function toSource(nodes: BBNode[], drop: (n: BBNode & { type: "tag" }) => boolean): string {
   return nodes

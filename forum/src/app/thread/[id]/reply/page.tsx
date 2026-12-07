@@ -29,7 +29,7 @@ export default async function ReplyPage({ params, searchParams }: { params: Prom
     <div className="space-y-4">
       <Breadcrumbs items={[...crumbs.map((c) => ({ label: c.title, href: `/forum/${c.id}` })), { label: view.thread.title, href: `/thread/${view.thread.id}` }, { label: "Reply" }]} />
       <section className="card">
-        <h1 className="card-head text-lg">Reply to “{view.thread.title}”</h1>
+        <h1 className="card-head text-lg">Reply to "{view.thread.title}"</h1>
         <div className="p-4">
           <ActionForm action={replyAction} csrf={csrf}>
             <input type="hidden" name="threadId" value={view.thread.id} />

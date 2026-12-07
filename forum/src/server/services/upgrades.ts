@@ -35,7 +35,7 @@ export const creditsProvider: PaymentProvider = {
 };
 
 /**
- * Placeholder for a real-money provider. It is deliberately disabled: no external payment
+ * Placeholder for a real-money provider. It is disabled: no external payment
  * integration ships with the forum. To add one, implement startCheckout (create a checkout
  * session with the provider's API using a secret from env), add a webhook route that verifies
  * the provider's signature and calls grantUpgrade(ctx, userId, upgrade, "external", ref, false),

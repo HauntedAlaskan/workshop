@@ -60,7 +60,7 @@ export function ThreadRows({
                     ))}
                     {pages > 4 && (
                       <Link className="link" href={`/thread/${t.id}?page=${pages}`}>
-                        … {pages}
+                        ... {pages}
                       </Link>
                     )}
                     )

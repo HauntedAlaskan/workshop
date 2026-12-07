@@ -17,7 +17,7 @@ const OPS: [string, string, string?][] = [
   ["resend_verification", "Resend verification email"],
   ["reset_2fa", "Disable two-factor authentication", "Disable 2FA for this member?"],
   ["logout_all", "Sign out everywhere"],
-  ["remove_avatar", "Remove avatar and banner", "Remove this member’s avatar and banner?"],
+  ["remove_avatar", "Remove avatar and banner", "Remove this member's avatar and banner?"],
 ];
 
 export default async function AdminUserPage({ params }: { params: Promise<{ id: string }> }) {
@@ -84,7 +84,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
           </div>
           <div>
             <dt>Registration IP</dt>
-            <dd>{u.registerIp ? <Link className="link" href={`/mod/ip?ip=${encodeURIComponent(u.registerIp)}`}>{u.registerIp}</Link> : "—"}</dd>
+            <dd>{u.registerIp ? <Link className="link" href={`/mod/ip?ip=${encodeURIComponent(u.registerIp)}`}>{u.registerIp}</Link> : "-"}</dd>
           </div>
           <div>
             <dt>Two-factor</dt>
@@ -92,7 +92,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
           </div>
           <div>
             <dt>Muted until</dt>
-            <dd>{u.mutedUntil && u.mutedUntil > ctx.now() ? <Time ts={u.mutedUntil} /> : "—"}</dd>
+            <dd>{u.mutedUntil && u.mutedUntil > ctx.now() ? <Time ts={u.mutedUntil} /> : "-"}</dd>
           </div>
         </dl>
         <div className="p-4">
@@ -185,7 +185,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
               <ActionForm action={userOpAction} csrf={csrf}>
                 <input type="hidden" name="id" value={u.id} />
                 <input type="hidden" name="op" value="delete" />
-                <SubmitButton className="btn btn-sm btn-danger" confirm={`Permanently delete ${u.username}’s account? Their posts stay, attributed to a deleted member.`}>
+                <SubmitButton className="btn btn-sm btn-danger" confirm={`Permanently delete ${u.username}'s account? Their posts stay, attributed to a deleted member.`}>
                   Delete account
                 </SubmitButton>
               </ActionForm>
@@ -209,7 +209,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
                 <li key={c.id} className="flex justify-between gap-2 py-1.5">
                   <span>
                     {CREDIT_TYPE_LABEL[c.type] ?? c.type}
-                    {c.note ? <span className="muted"> — {c.note}</span> : null}
+                    {c.note ? <span className="muted">: {c.note}</span> : null}
                   </span>
                   <span className={c.amount < 0 ? "text-red-500" : "text-green-500"}>
                     {c.amount > 0 ? "+" : ""}
@@ -231,11 +231,11 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
               <li key={a.id} className="flex items-center justify-between gap-2 py-1.5">
                 <span>
                   <span aria-hidden>{a.icon}</span> {a.name}
-                  {a.reason && <span className="muted"> — {a.reason}</span>} <span className="muted text-xs">(<Time ts={a.createdAt} />)</span>
+                  {a.reason && <span className="muted">: {a.reason}</span>} <span className="muted text-xs">(<Time ts={a.createdAt} />)</span>
                 </span>
                 <ActionForm action={revokeAwardAction} csrf={csrf}>
                   <input type="hidden" name="userAwardId" value={a.id} />
-                  <SubmitButton className="btn btn-sm" confirm={`Revoke “${a.name}”?`}>
+                  <SubmitButton className="btn btn-sm" confirm={`Revoke "${a.name}"?`}>
                     Revoke
                   </SubmitButton>
                 </ActionForm>

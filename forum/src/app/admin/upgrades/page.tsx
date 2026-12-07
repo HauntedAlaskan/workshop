@@ -74,7 +74,7 @@ export default async function AdminUpgradesPage() {
               {u.isActive && (
                 <ActionForm action={disableUpgradeAction} csrf={csrf}>
                   <input type="hidden" name="id" value={u.id} />
-                  <SubmitButton className="btn btn-sm btn-danger" confirm={`Deactivate “${u.title}”? Existing purchases are kept.`}>
+                  <SubmitButton className="btn btn-sm btn-danger" confirm={`Deactivate "${u.title}"? Existing purchases are kept.`}>
                     Deactivate
                   </SubmitButton>
                 </ActionForm>

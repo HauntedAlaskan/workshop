@@ -15,7 +15,7 @@ export default async function QueuePage() {
   return (
     <>
       <h1 className="text-2xl font-bold">Approval queue</h1>
-      <p className="muted text-sm">New members’ first posts wait here until approved. Approving publishes them with the usual credits and notifications.</p>
+      <p className="muted text-sm">New members' first posts wait here until approved. Approving publishes them with the usual credits and notifications.</p>
       <ActionForm action={postBulkAction} csrf={csrf} className="space-y-3">
         {rows.map((r) => {
           const isThread = r.thread.firstPostId === r.post.id;

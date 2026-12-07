@@ -52,7 +52,7 @@ export default async function UpgradesPage() {
                       {p.enabled ? (
                         <SubmitButton
                           className={p.id === "credits" ? "btn btn-primary" : "btn"}
-                          confirm={p.id === "credits" ? `Spend ${upgrade.price} credits on “${upgrade.title}”?` : undefined}
+                          confirm={p.id === "credits" ? `Spend ${upgrade.price} credits on "${upgrade.title}"?` : undefined}
                         >
                           {p.id === "credits" ? (active ? "Extend with credits" : "Buy with credits") : `Pay with ${p.name}`}
                         </SubmitButton>
@@ -85,7 +85,7 @@ export default async function UpgradesPage() {
                   {p.expiresAt && (
                     <>
                       {" "}
-                      → <Time ts={p.expiresAt} mode="date" />
+                      until <Time ts={p.expiresAt} mode="date" />
                     </>
                   )}
                 </span>

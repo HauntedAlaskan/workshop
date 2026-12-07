@@ -93,14 +93,14 @@ export async function postBulkAction(_: FormState, form: FormData): Promise<Form
   return res;
 }
 
-/* ─────────────── Reports ─────────────── */
+// Reports
 
 export async function createReportAction(_: FormState, form: FormData): Promise<FormState> {
   return userAction(
     form,
     async ({ ctx, viewer }) => {
       await R.createReport(ctx, viewer, await getForumAccess(), { type: str(form, "type"), id: str(form, "id"), reason: str(form, "reason"), details: str(form, "details") });
-      return { ok: true, message: "Thanks — your report was sent to the moderators." };
+      return { ok: true, message: "Thanks, your report was sent to the moderators." };
     },
     { allowBanned: true },
   );
@@ -115,7 +115,7 @@ export async function closeReportsAction(_: FormState, form: FormData): Promise<
   });
 }
 
-/* ─────────────── Members ─────────────── */
+// Members
 
 export async function warnAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {
@@ -165,7 +165,7 @@ export async function liftBanAction(_: FormState, form: FormData): Promise<FormS
   });
 }
 
-/* ─────────────── Child safety (NCMEC) ─────────────── */
+// Child safety (NCMEC)
 
 export async function ncmecFlagAction(_: FormState, form: FormData): Promise<FormState> {
   return action(form, async ({ ctx, viewer }) => {

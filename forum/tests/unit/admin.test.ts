@@ -132,7 +132,7 @@ describe("settings", () => {
     f.set("siteName", "New Name");
     f.set("postsPerPage", "25");
     f.set("attachmentAllowedTypes", "PNG, .jpg  pdf");
-    // registrationOpen omitted → unchecked → false
+    // registrationOpen omitted means unchecked, so false
     f.set("requireEmailVerification", "on");
     await C.updateSettings(ctx, admin, C.parseSettingsForm(f));
     const s = await getSettings(ctx);

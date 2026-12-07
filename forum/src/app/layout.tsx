@@ -104,10 +104,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <strong>You are banned.</strong> Reason: {viewer.ban.reason}{" "}
               {viewer.ban.expiresAt ? (
                 <>
-                  — expires <Time ts={viewer.ban.expiresAt} mode="full" />.
+                  Expires <Time ts={viewer.ban.expiresAt} mode="full" />.
                 </>
               ) : (
-                <>— this ban is permanent.</>
+                <>This ban is permanent.</>
               )}
             </div>
           )}

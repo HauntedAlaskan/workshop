@@ -21,7 +21,7 @@ export default async function CreditsPage({ searchParams }: { searchParams: Prom
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">Credits</h1>
         <Link className="btn" href="/upgrades">
-          Spend on upgrades →
+          Spend on upgrades
         </Link>
       </div>
       <div className="grid gap-4 md:grid-cols-[1fr_1.4fr]">

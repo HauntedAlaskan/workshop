@@ -1,6 +1,6 @@
 # Haunted Forum
 
-A full-featured, MyBB-style community forum that runs entirely on Cloudflare:
+A MyBB-style community forum running on Cloudflare, built with:
 
 - **Runtime:** Next.js (App Router) on Workers via `@opennextjs/cloudflare`.
 - **Data:** D1 (Drizzle ORM and SQL migrations).
@@ -125,7 +125,7 @@ npm run preview
   ```bash
   npm run e2e
   ```
-  The E2E covers register → verify email → post a thread → second member replies → private message and reply. It starts its own isolated server on port 8788 with fresh state in `.wrangler/e2e`, and builds the Worker first if `.open-next/` is missing. It uses Playwright's Chromium. If you have not installed it, run `npx playwright install chromium` once.
+  The E2E covers registering, verifying the email, posting a thread, a second member replying, and a private message with a reply. It starts its own isolated server on port 8788 with fresh state in `.wrangler/e2e`, and builds the Worker first if `.open-next/` is missing. It uses Playwright's Chromium. If you have not installed it, run `npx playwright install chromium` once.
 
 ## Deploying
 
@@ -189,13 +189,13 @@ npx wrangler login
    npm run deploy
    ```
 
-   The Cloudflare resources keep the internal name `emberboard` (Worker, database and bucket). Visitors never see it; the board name shown on the site is set in **Admin CP → Settings**.
+   The Cloudflare resources keep the internal name `emberboard` (Worker, database and bucket). Visitors never see it; the board name shown on the site is set in **Admin CP > Settings**.
 
-6. **Add a custom domain** in the dashboard (Workers & Pages → emberboard → Settings → Domains & Routes) so that it matches `SITE_URL`. Then log in as the admin and go to **Admin CP → Dashboard**: the configuration checks show anything still missing.
+6. **Add a custom domain** in the dashboard (Workers & Pages > emberboard > Settings > Domains & Routes) so that it matches `SITE_URL`. Then log in as the admin and go to **Admin CP > Dashboard**: the configuration checks show anything still missing.
 
 ### Email domain
 
-In the Cloudflare dashboard, go to **Email → Email Sending** and onboard the domain you will send from. Cloudflare adds the SPF/DKIM records. Then create an API token with the **Email Sending: Edit** permission for the account.
+In the Cloudflare dashboard, go to **Email > Email Sending** and onboard the domain you will send from. Cloudflare adds the SPF/DKIM records. Then create an API token with the **Email Sending: Edit** permission for the account.
 
 The forum sends mail with:
 
@@ -250,7 +250,7 @@ In the US, a service that learns of apparent child sexual abuse material (CSAM) 
 - Bans and logs out the poster unless the moderator unticks that box. The ban reason doesn't mention the report. Moderators can't ban other staff, so in that case the post is still held and an admin decides.
 - Closes any open reports on the post, then emails and notifies every admin.
 
-**Admins.** Cases are under **Admin CP → Child safety (NCMEC)**. Each case page is laid out to match the CyberTipline form: incident, reported person, files and a summary to paste into the report. To file:
+**Admins.** Cases are under **Admin CP > Child safety (NCMEC)**. Each case page is laid out to match the CyberTipline form: incident, reported person, files and a summary to paste into the report. To file:
 
 1. File the report at <https://report.cybertip.org/>. Download the preserved files from the case page if the form asks for them. Downloads work only while the case is open, and each one is written to the audit log.
 2. Enter the CyberTip report number on the case. This starts the 365-day preservation period.
@@ -276,7 +276,7 @@ Upgrades are bought with forum credits through `creditsProvider`.
 
 ```
 worker.ts                 Worker entry: headers/CSP, origin check, WebSocket routing, cron
-src/app/                  Pages and Server Actions (admin/, mod/, messages/, settings/, …)
+src/app/                  Pages and Server Actions (admin/, mod/, messages/, settings/, ...)
 src/server/               Context, sessions, CSRF, email, settings, Durable Objects
 src/server/services/      Business logic (one module per area), unit-tested
 src/lib/                  BBCode, crypto, permissions, validation

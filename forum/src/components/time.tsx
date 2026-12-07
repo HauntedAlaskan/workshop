@@ -22,7 +22,7 @@ function relative(ts: number, now: number) {
 export function Time({ ts, mode = "auto" }: { ts: number | null | undefined; mode?: "auto" | "date" | "full" }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
-  if (!ts) return <span className="muted">—</span>;
+  if (!ts) return <span className="muted">-</span>;
   const d = new Date(ts);
   const iso = d.toISOString();
   let text: string;

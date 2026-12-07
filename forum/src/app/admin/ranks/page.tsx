@@ -13,7 +13,7 @@ function RankForm({ csrf, rank }: { csrf: string; rank?: Rank }) {
       {rank && <input type="hidden" name="id" value={rank.id} />}
       <Field name="title" label="Title" defaultValue={rank?.title} required maxLength={40} />
       <Field name="minPosts" label="Minimum posts" type="number" defaultValue={rank?.minPosts ?? 0} required />
-      <Field name="stars" label="Stars (0–10)" type="number" defaultValue={rank?.stars ?? 1} required />
+      <Field name="stars" label="Stars (0 to 10)" type="number" defaultValue={rank?.stars ?? 1} required />
       <div className="mb-3">
         <label htmlFor={`${sid}-color`} className="label">
           Color
@@ -39,7 +39,7 @@ export default async function AdminRanksPage() {
   return (
     <>
       <h1 className="text-2xl font-bold">Ranks</h1>
-      <p className="muted text-sm">A member’s rank is the highest one whose minimum post count they have reached. It is shown under their name in posts.</p>
+      <p className="muted text-sm">A member's rank is the highest one whose minimum post count they have reached. It is shown under their name in posts.</p>
       <section className="card divide-y divide-[var(--border)]">
         {ranks.map((r) => (
           <div key={r.id} className="p-4">
@@ -49,7 +49,7 @@ export default async function AdminRanksPage() {
               </span>
               <ActionForm action={deleteRankAction} csrf={csrf}>
                 <input type="hidden" name="id" value={r.id} />
-                <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete rank “${r.title}”?`}>
+                <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete rank "${r.title}"?`}>
                   Delete
                 </SubmitButton>
               </ActionForm>

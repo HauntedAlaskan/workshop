@@ -33,7 +33,7 @@ export default async function DeletedPage({ searchParams }: { searchParams: Prom
                 </div>
                 <p className="muted line-clamp-2">{toPlainText(r.post.content).slice(0, 200)}</p>
                 <p className="muted text-xs">
-                  Deleted by {r.deleter ?? "—"} <Time ts={r.post.deletedAt} />
+                  Deleted by {r.deleter ?? "unknown"} <Time ts={r.post.deletedAt} />
                 </p>
               </div>
             </li>

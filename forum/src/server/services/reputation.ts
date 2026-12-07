@@ -23,7 +23,7 @@ export const giveRepSchema = (minComment: number) =>
 
 /**
  * Gives ±1 reputation with a required comment. Rules: not to yourself, the giver needs
- * `canGiveRep` and enough posts, one rep per giver→receiver pair per 24 hours, a daily cap per
+ * `canGiveRep` and enough posts, one rep per giver/receiver pair per 24 hours, a daily cap per
  * giver, and a KV rate limit.
  */
 export async function giveReputation(ctx: Ctx, viewer: Viewer, settings: SiteSettings, input: unknown) {
@@ -63,7 +63,7 @@ export async function giveReputation(ctx: Ctx, viewer: Viewer, settings: SiteSet
     type: "rep",
     actorId: me.id,
     postId,
-    text: `${me.username} gave you ${data.value > 0 ? "+1" : "-1"} reputation: “${comment.slice(0, 120)}”`,
+    text: `${me.username} gave you ${data.value > 0 ? "+1" : "-1"} reputation: "${comment.slice(0, 120)}"`,
   });
   return { value: data.value, target };
 }

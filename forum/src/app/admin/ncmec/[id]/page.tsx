@@ -8,7 +8,7 @@ import { ncmecDeclineAction, ncmecDestroyAction, ncmecFiledAction } from "../../
 
 export const metadata = { title: "Child-safety case" };
 
-const utc = (ts: number | null | undefined) => (ts ? new Date(ts).toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC") : "—");
+const utc = (ts: number | null | undefined) => (ts ? new Date(ts).toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC") : "-");
 const size = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 
 /** Plain-text summary to paste into the report's additional-information field. */
@@ -48,7 +48,7 @@ export default async function NcmecCasePage({ params }: { params: Promise<{ id: 
     <>
       <p className="text-sm">
         <Link className="link" href="/admin/ncmec">
-          ← All cases
+          Back to all cases
         </Link>
       </p>
       <h1 className="text-2xl font-bold">Case #{c.id}</h1>
@@ -99,7 +99,7 @@ export default async function NcmecCasePage({ params }: { params: Promise<{ id: 
         <p>Date and time: {utc(ev.post.createdAt)}</p>
         <p className="break-all">URL: {ev.post.url}</p>
         <p>
-          Thread “{ev.post.threadTitle}” in {ev.post.forumTitle}
+          Thread "{ev.post.threadTitle}" in {ev.post.forumTitle}
           {ev.post.isOpeningPost && " (opening post, so the whole thread is hidden)"}
         </p>
         <p>Poster IP: {ev.post.ip ?? "not recorded"}</p>

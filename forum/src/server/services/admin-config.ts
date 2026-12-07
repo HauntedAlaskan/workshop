@@ -18,7 +18,7 @@ async function audited(ctx: Ctx, viewer: Viewer, action: string, type: string, t
   await auditStmt(ctx, viewer.user!.id, action, type, targetId, details).run();
 }
 
-/* ─────────────── Ranks ─────────────── */
+// Ranks
 
 const rankSchema = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(40),
@@ -43,7 +43,7 @@ export async function deleteRank(ctx: Ctx, viewer: Viewer, rankId: number) {
   await audited(ctx, viewer, "admin.rank.delete", "rank", rankId);
 }
 
-/* ─────────────── Awards ─────────────── */
+// Awards
 
 const awardSchema = z.object({
   name: z.string().trim().min(1, "Enter a name.").max(60),
@@ -85,7 +85,7 @@ export async function listAwardsWithCounts(ctx: Ctx) {
   return list.map((a) => ({ ...a, holders: byId.get(a.id) ?? 0 }));
 }
 
-/* ─────────────── Upgrades ─────────────── */
+// Upgrades
 
 const upgradeSchema = z.object({
   title: z.string().trim().min(1, "Enter a title.").max(80),
@@ -116,7 +116,7 @@ export async function deleteUpgrade(ctx: Ctx, viewer: Viewer, upgradeId: number)
   await audited(ctx, viewer, "admin.upgrade.disable", "upgrade", upgradeId);
 }
 
-/* ─────────────── Warning levels ─────────────── */
+// Warning levels
 
 const levelSchema = z
   .object({
@@ -141,7 +141,7 @@ export async function deleteWarningLevel(ctx: Ctx, viewer: Viewer, levelId: numb
   await audited(ctx, viewer, "admin.warning_level.delete", "warning_level", levelId);
 }
 
-/* ─────────────── Word filters ─────────────── */
+// Word filters
 
 const filterSchema = z.object({
   find: z.string().trim().min(1, "Enter a word.").max(100).regex(/^[^\s]+$/, "One word (use * as a wildcard)."),
@@ -164,7 +164,7 @@ export async function deleteWordFilter(ctx: Ctx, viewer: Viewer, filterId: numbe
   await audited(ctx, viewer, "admin.word_filter.delete", "word_filter", filterId);
 }
 
-/* ─────────────── Settings ─────────────── */
+// Settings
 
 type Shape = typeof settingsSchema.shape;
 
@@ -195,7 +195,7 @@ export async function updateSettings(ctx: Ctx, viewer: Viewer, patch: Partial<Si
   await audited(ctx, viewer, "settings.update", "settings", null, { changed });
 }
 
-/* ─────────────── Email templates ─────────────── */
+// Email templates
 
 const templateSchema = z.object({
   subject: z.string().trim().min(1, "Enter a subject.").max(200),
@@ -230,7 +230,7 @@ export async function sendTestTemplate(ctx: Ctx, viewer: Viewer, settings: SiteS
     link: `${siteUrl(ctx)}/`,
     title: "Sample notification",
     message: "This is a sample message.",
-    items: "• Sample thread — 3 new posts\n  " + `${siteUrl(ctx)}/`,
+    items: "• Sample thread: 3 new posts\n  " + `${siteUrl(ctx)}/`,
     settings_link: `${siteUrl(ctx)}/settings/notifications`,
   };
   const text = fillTemplate(data.body, sample);
@@ -243,7 +243,7 @@ export async function sendTestTemplate(ctx: Ctx, viewer: Viewer, settings: SiteS
   return viewer.user!.email;
 }
 
-/* ─────────────── Dashboard ─────────────── */
+// Dashboard
 
 export async function dashboardStats(ctx: Ctx) {
   const dayAgo = ctx.now() - 86400_000;

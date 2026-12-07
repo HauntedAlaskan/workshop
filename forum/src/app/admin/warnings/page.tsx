@@ -42,7 +42,7 @@ export default async function AdminWarningLevelsPage() {
     <>
       <h1 className="text-2xl font-bold">Warning levels</h1>
       <p className="muted text-sm">
-        When a warning brings a member’s active (unexpired, unrevoked) points to a level, the strongest level reached is applied automatically. Warning types and their points are chosen
+        When a warning brings a member's active (unexpired, unrevoked) points to a level, the strongest level reached is applied automatically. Warning types and their points are chosen
         by moderators when warning.
       </p>
       <section className="card divide-y divide-[var(--border)]">
@@ -50,7 +50,7 @@ export default async function AdminWarningLevelsPage() {
           <div key={l.id} className="p-4">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-semibold">
-                {l.points} points → {ACTION_LABEL[l.action as keyof typeof ACTION_LABEL] ?? l.action}
+                {l.points} points: {ACTION_LABEL[l.action as keyof typeof ACTION_LABEL] ?? l.action}
                 {l.durationHours ? ` for ${l.durationHours}h` : ""}
               </span>
               <ActionForm action={deleteWarningLevelAction} csrf={csrf}>

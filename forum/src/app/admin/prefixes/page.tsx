@@ -46,7 +46,7 @@ export default async function AdminPrefixesPage() {
   return (
     <>
       <h1 className="text-2xl font-bold">Thread prefixes</h1>
-      <p className="muted text-sm">Prefixes are labels such as [Solved] or [Guide] that authors and moderators can put on a thread’s title.</p>
+      <p className="muted text-sm">Prefixes are labels such as [Solved] or [Guide] that authors and moderators can put on a thread's title.</p>
       {list.map((p) => (
         <section key={p.id} className="card">
           <div className="card-head flex items-center justify-between">
@@ -55,7 +55,7 @@ export default async function AdminPrefixesPage() {
             </span>
             <ActionForm action={deletePrefixAction} csrf={csrf}>
               <input type="hidden" name="id" value={p.id} />
-              <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete prefix “${p.name}”? Threads using it lose the prefix.`}>
+              <SubmitButton className="btn btn-sm btn-danger" confirm={`Delete prefix "${p.name}"? Threads using it lose the prefix.`}>
                 Delete
               </SubmitButton>
             </ActionForm>

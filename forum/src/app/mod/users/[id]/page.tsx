@@ -85,7 +85,7 @@ export default async function ModUserPage({ params, searchParams }: { params: Pr
               {levels.length > 0 && (
                 <p className="muted mt-3 text-xs">
                   Automatic actions:{" "}
-                  {levels.map((l) => `${l.points} pts → ${l.action.replace("_", " ")}${l.durationHours ? ` (${l.durationHours}h)` : ""}`).join("; ")}
+                  {levels.map((l) => `${l.points} pts: ${l.action.replace("_", " ")}${l.durationHours ? ` (${l.durationHours}h)` : ""}`).join("; ")}
                 </p>
               )}
             </div>
@@ -141,7 +141,7 @@ export default async function ModUserPage({ params, searchParams }: { params: Pr
             return (
               <li key={w.id} className="flex flex-wrap items-start justify-between gap-2 p-3">
                 <div>
-                  <strong>{w.points} pts</strong> — {w.reason}
+                  <strong>{w.points} pts</strong>: {w.reason}
                   {w.postId && (
                     <>
                       {" "}
@@ -153,7 +153,7 @@ export default async function ModUserPage({ params, searchParams }: { params: Pr
                     </>
                   )}
                   <div className="muted text-xs">
-                    by {issuer ?? "—"} <Time ts={w.createdAt} /> · {w.revokedAt ? "revoked" : w.expiresAt ? (active ? <>expires <Time ts={w.expiresAt} mode="date" /></> : "expired") : "never expires"}
+                    by {issuer ?? "unknown"} <Time ts={w.createdAt} /> · {w.revokedAt ? "revoked" : w.expiresAt ? (active ? <>expires <Time ts={w.expiresAt} mode="date" /></> : "expired") : "never expires"}
                   </div>
                 </div>
                 {active && canAct && (

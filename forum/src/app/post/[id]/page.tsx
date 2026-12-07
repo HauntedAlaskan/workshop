@@ -3,7 +3,7 @@ import { idSchema } from "@/lib/validation";
 import { getCtx, getForumAccess, getViewer } from "@/server/next";
 import { locatePost } from "@/server/services/posts";
 
-/** Permalink: /post/123 → /thread/<id>?page=<n>#pid123 */
+/** Permalink: /post/123 redirects to /thread/<id>?page=<n>#pid123 */
 export default async function PostPermalink({ params }: { params: Promise<{ id: string }> }) {
   const id = idSchema.safeParse((await params).id);
   if (!id.success) notFound();

@@ -106,7 +106,7 @@ export default async function EditForumPage({ params }: { params: Promise<{ id: 
         <h2 id="perm-h" className="card-head">Group permissions</h2>
         <div className="p-4">
           <p className="muted mb-3 text-sm">
-            “Inherit” uses the parent forum’s setting, or the group’s global permissions at the top level. Administrators always have full access. A member’s permissions are the union of
+            "Inherit" uses the parent forum's setting, or the group's global permissions at the top level. Administrators always have full access. A member's permissions are the union of
             their groups; Banned overrides everything.
           </p>
           <ActionForm action={savePermissionsAction} csrf={csrf}>
@@ -159,7 +159,7 @@ export default async function EditForumPage({ params }: { params: Promise<{ id: 
                 </tbody>
               </table>
             </div>
-            <p className="muted my-2 text-xs">Checkboxes only apply to rows set to “Custom”.</p>
+            <p className="muted my-2 text-xs">Checkboxes only apply to rows set to "Custom".</p>
             <SubmitButton>Save permissions</SubmitButton>
           </ActionForm>
         </div>
@@ -175,7 +175,7 @@ export default async function EditForumPage({ params }: { params: Promise<{ id: 
                 Move its threads and subforums to
               </label>
               <select id="df-move" name="moveTo" className="input" defaultValue="">
-                <option value="">— (only if the forum is empty)</option>
+                <option value="">None (only if the forum is empty)</option>
                 {moveOptions.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.title}
@@ -183,7 +183,7 @@ export default async function EditForumPage({ params }: { params: Promise<{ id: 
                 ))}
               </select>
             </div>
-            <SubmitButton className="btn btn-danger" confirm={`Delete “${forum.title}”?`}>
+            <SubmitButton className="btn btn-danger" confirm={`Delete "${forum.title}"?`}>
               Delete forum
             </SubmitButton>
           </ActionForm>

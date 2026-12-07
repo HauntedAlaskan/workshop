@@ -12,7 +12,7 @@ import { anonymizeUser, sendVerificationEmail } from "./auth";
 import { requireAdmin } from "./moderation";
 import { deleteObject, uploadImage } from "./uploads";
 
-/* ─────────────── Users ─────────────── */
+// Users
 
 export const adminUserQuery = z.object({
   q: z.string().trim().max(254).catch(""),
@@ -129,7 +129,7 @@ export async function adminUserAction(ctx: Ctx, viewer: Viewer, userId: number, 
   await auditStmt(ctx, viewer.user!.id, `admin.user.${op}`, "user", userId).run();
 }
 
-/* ─────────────── Groups ─────────────── */
+// Groups
 
 const groupSchema = z.object({
   name: z.string().trim().min(1, "Enter a name.").max(40),

@@ -151,7 +151,7 @@ describe("[hide] blocks", () => {
     expect(r(src, true)).toContain("secret text");
     const locked = r(src, false);
     expect(locked).not.toContain("secret");
-    expect(locked).toContain("reply to this thread");
+    expect(locked).toContain("Reply to this thread");
   });
   it("never leaks through nested tags or quotes", () => {
     const nested = "[quote=a][b][hide]top secret[/hide][/b][/quote]";

@@ -114,7 +114,7 @@ export function Shoutbox({
       <div className="card-head flex items-center justify-between">
         <h2 id="shoutbox-h">Shoutbox</h2>
         <span className="text-xs font-normal muted" aria-live="polite">
-          {live ? "● live" : "○ connecting…"}
+          {live ? "● live" : "○ connecting..."}
           {slowMode > 0 ? ` · slow mode ${slowMode}s` : ""}
         </span>
       </div>
@@ -144,7 +144,7 @@ export function Shoutbox({
           <label htmlFor="shout-input" className="sr-only">
             Shout
           </label>
-          <input id="shout-input" className="input" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength} placeholder="Say something…" autoComplete="off" />
+          <input id="shout-input" className="input" value={text} onChange={(e) => setText(e.target.value)} maxLength={maxLength} placeholder="Say something..." autoComplete="off" />
           <button className="btn btn-primary" disabled={sending}>
             Shout
           </button>

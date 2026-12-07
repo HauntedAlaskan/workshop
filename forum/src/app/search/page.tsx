@@ -85,7 +85,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <option value="">All forums</option>
             {options.map((o) => (
               <option key={o.id} value={o.id}>
-                {"— ".repeat(o.depth)}
+                {"- ".repeat(o.depth)}
                 {o.title}
               </option>
             ))}
@@ -118,7 +118,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </form>
 
       {error && <p role="alert" className="text-red-500">{error}</p>}
-      {authorMissing && <p role="alert">No member named “{sp.author}”.</p>}
+      {authorMissing && <p role="alert">No member named "{sp.author}".</p>}
       {results && (
         <section className="card" aria-label="Search results">
           <h2 className="card-head">{results.hits.length === 0 ? "No results" : `Results (page ${page})`}</h2>

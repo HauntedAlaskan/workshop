@@ -44,7 +44,7 @@ export default async function SecurityPage() {
         ) : pending && qr ? (
           <>
             <ol className="list-decimal space-y-1 pl-5 text-sm">
-              <li>Scan this QR code with an authenticator app (1Password, Authy, Google Authenticator…).</li>
+              <li>Scan this QR code with an authenticator app (1Password, Authy, Google Authenticator...).</li>
               <li>Or enter the key manually: <code className="break-all rounded bg-[var(--panel-2)] px-1" data-testid="totp-secret">{pending}</code></li>
               <li>Enter the 6-digit code it shows to finish.</li>
             </ol>

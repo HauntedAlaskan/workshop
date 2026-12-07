@@ -56,7 +56,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
             const lastSeen = c.lastSenderId === viewer.user.id ? others.every((o) => o.lastReadAt != null && o.lastReadAt >= c.lastMessageAt) : null;
             return (
               <li key={c.id} className={`flex items-center gap-3 p-3 ${c.unread ? "bg-[var(--accent)]/5" : ""}`}>
-                <input type="checkbox" name="ids" value={c.id} aria-label={`Select “${c.subject}”`} />
+                <input type="checkbox" name="ids" value={c.id} aria-label={`Select "${c.subject}"`} />
                 <div className="min-w-0 flex-1">
                   {c.unread && <span className="sr-only">Unread: </span>}
                   <Link href={`/messages/${c.id}`} className={`hover:underline ${c.unread ? "font-bold" : ""}`}>

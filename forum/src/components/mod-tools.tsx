@@ -23,7 +23,7 @@ export function ForumSelect({ options, name = "forumId", id, defaultValue, label
       <select id={id} name={name} className="input" defaultValue={defaultValue}>
         {options.map((o) => (
           <option key={o.id} value={o.id}>
-            {"— ".repeat(o.depth)}
+            {"- ".repeat(o.depth)}
             {o.title}
           </option>
         ))}
@@ -47,7 +47,7 @@ export async function ForumModTools({ enabled, csrf, forumId, children }: { enab
           </label>
           <select id="bulk-op" name="op" className="input" defaultValue="">
             <option value="" disabled>
-              Choose…
+              Choose...
             </option>
             <option value="lock">Lock</option>
             <option value="unlock">Unlock</option>
@@ -55,13 +55,13 @@ export async function ForumModTools({ enabled, csrf, forumId, children }: { enab
             <option value="unstick">Remove sticky</option>
             <option value="announce">Make announcement</option>
             <option value="unannounce">Remove announcement</option>
-            <option value="move">Move to forum…</option>
+            <option value="move">Move to forum...</option>
             <option value="merge">Merge into oldest selected</option>
             <option value="delete">Delete (soft)</option>
             <option value="restore">Restore</option>
           </select>
         </div>
-        <ForumSelect options={options} id="bulk-forum" defaultValue={forumId} label="Move to (for “Move”)" />
+        <ForumSelect options={options} id="bulk-forum" defaultValue={forumId} label={`Move to (for "Move")`} />
         <div className="min-w-40 flex-1">
           <label htmlFor="bulk-reason" className="label">
             Reason (optional, logged)

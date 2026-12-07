@@ -18,7 +18,7 @@ export default async function RegisterPage() {
             <p role="alert">Registration is currently closed.</p>
           ) : (
             <ActionForm action={registerAction} csrf={csrf}>
-              <Field name="username" label="Username" required autoComplete="username" minLength={3} maxLength={24} hint="3–24 characters: letters, numbers, _ . -" />
+              <Field name="username" label="Username" required autoComplete="username" minLength={3} maxLength={24} hint="3 to 24 characters: letters, numbers, _ . -" />
               <Field name="email" label="Email" type="email" required autoComplete="email" />
               <Field name="password" label="Password" type="password" required autoComplete="new-password" minLength={10} hint="At least 10 characters." />
               <Field name="confirm" label="Confirm password" type="password" required autoComplete="new-password" />

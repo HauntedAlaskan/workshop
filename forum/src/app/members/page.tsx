@@ -102,7 +102,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                   </td>
                   <td className="p-3 text-right">{m.postCount.toLocaleString("en-US")}</td>
                   <td className={`p-3 text-right ${m.reputation > 0 ? "text-green-500" : m.reputation < 0 ? "text-red-500" : ""}`}>{m.reputation}</td>
-                  <td className="hidden p-3 md:table-cell">{last ? <Time ts={last} /> : <span className="muted">—</span>}</td>
+                  <td className="hidden p-3 md:table-cell">{last ? <Time ts={last} /> : <span className="muted">-</span>}</td>
                 </tr>
               );
             })}

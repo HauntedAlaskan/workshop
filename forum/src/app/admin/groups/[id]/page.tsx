@@ -137,7 +137,7 @@ export default async function AdminGroupPage({ params }: { params: Promise<{ id:
             <p className="muted mb-2 text-sm">Members whose primary group this is are moved to Member. Additional memberships and upgrades granting this group are removed.</p>
             <ActionForm action={deleteGroupAction} csrf={csrf}>
               <input type="hidden" name="id" value={group.id} />
-              <SubmitButton className="btn btn-danger" confirm={`Delete the group “${group.name}”?`}>
+              <SubmitButton className="btn btn-danger" confirm={`Delete the group "${group.name}"?`}>
                 Delete group
               </SubmitButton>
             </ActionForm>

@@ -52,7 +52,7 @@ export default async function NcmecCasesPage({ searchParams }: { searchParams: P
                   <Time ts={c.flaggedAt} />
                 </td>
                 <td className="p-3">{STATUS_LABEL[c.status] ?? c.status}</td>
-                <td className="p-3">{c.cybertipReportId ?? "—"}</td>
+                <td className="p-3">{c.cybertipReportId ?? "-"}</td>
               </tr>
             ))}
             {!rows.length && (

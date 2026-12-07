@@ -59,7 +59,7 @@ export async function profileView(ctx: Ctx, access: ForumAccess, id: number) {
   return { user, rank: rankFor(rankRows, user.postCount), awards: awardsList, secondary, recent };
 }
 
-/* ───────────── Editing ───────────── */
+// Editing
 
 const httpsUrl = z
   .string()
@@ -113,7 +113,7 @@ export async function setProfileImage(ctx: Ctx, viewer: Viewer, settings: SiteSe
   return key;
 }
 
-/* ───────────── Awards (granted by staff) ───────────── */
+// Awards (granted by staff)
 
 export async function grantAward(ctx: Ctx, viewer: Viewer, userId: number, awardId: number, reason: string) {
   if (!viewer.user || !viewer.perms.isAdmin) throw new ForbiddenError();
@@ -126,7 +126,7 @@ export async function grantAward(ctx: Ctx, viewer: Viewer, userId: number, award
     ctx.db.insert(userAwards).values({ userId, awardId, reason: r, grantedBy: viewer.user.id, createdAt: ctx.now() }),
     auditStmt(ctx, viewer.user.id, "award.grant", "user", userId, { awardId, reason: r }),
   ]);
-  await notify(ctx, { userId, type: "award", actorId: viewer.user.id, text: `You received the award “${a.name}”${r ? `: ${r}` : ""}` });
+  await notify(ctx, { userId, type: "award", actorId: viewer.user.id, text: `You received the award "${a.name}"${r ? `: ${r}` : ""}` });
 }
 
 export async function revokeAward(ctx: Ctx, viewer: Viewer, userAwardId: number) {
@@ -136,7 +136,7 @@ export async function revokeAward(ctx: Ctx, viewer: Viewer, userAwardId: number)
   await runBatch(ctx.db, [ctx.db.delete(userAwards).where(eq(userAwards.id, userAwardId)), auditStmt(ctx, viewer.user.id, "award.revoke", "user", ua.userId, { awardId: ua.awardId })]);
 }
 
-/* ───────────── Member list ───────────── */
+// Member list
 
 export const MEMBER_SORTS = {
   username: { label: "Username", col: users.usernameLower, dir: "asc" },

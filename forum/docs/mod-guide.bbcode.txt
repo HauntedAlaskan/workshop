@@ -1,16 +1,16 @@
-[size=6][b]Haunted Forum — Moderator Guide[/b][/size]
+[size=6][b]Haunted Forum Moderator Guide[/b][/size]
 
 [size=5][b]Welcome[/b][/size]
 Moderators keep Haunted Forum on topic and safe: you handle reports, approve new members' first posts, tidy threads, and warn, mute or ban members who break the rules. Every action you take is recorded in the mod log.
 
 The [b]Mod CP[/b] is your control panel. Open it with the [b]Mod CP[/b] link in the top bar, or go to [url=https://forum.hauntedalaskan.com/mod]forum.hauntedalaskan.com/mod[/url]. Its menu has:
 [list]
-[*][b]Overview[/b] — counts of open reports and posts awaiting approval
-[*][b]Reports[/b] — posts, profiles and private messages members have reported
-[*][b]Approval queue[/b] — new members' posts waiting for review before they appear
-[*][b]Deleted content[/b] — soft-deleted threads and posts, which you can restore
-[*][b]Bans[/b] — everyone currently banned, with reason and end date
-[*][b]Mod log[/b] — every moderation action, who took it and when
+[*][b]Overview[/b]: counts of open reports and posts awaiting approval
+[*][b]Reports[/b]: posts, profiles and private messages members have reported
+[*][b]Approval queue[/b]: new members' posts waiting for review before they appear
+[*][b]Deleted content[/b]: soft-deleted threads and posts, which you can restore
+[*][b]Bans[/b]: everyone currently banned, with reason and end date
+[*][b]Mod log[/b]: every moderation action, who took it and when
 [/list]
 Most thread and post tools also appear directly in forums and threads, so you rarely need to leave the page you're reading.
 

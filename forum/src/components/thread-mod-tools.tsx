@@ -83,7 +83,7 @@ export async function ThreadModTools({ csrf, thread }: { csrf: string; thread: T
               </label>
               <select id="mt-merge" name="sourceIds" className="input" required defaultValue="">
                 <option value="" disabled>
-                  Choose a thread in this forum…
+                  Choose a thread in this forum...
                 </option>
                 {candidates.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -106,12 +106,12 @@ export async function ThreadModTools({ csrf, thread }: { csrf: string; thread: T
             </label>
             <select id="pb-op" name="op" className="input" defaultValue="">
               <option value="" disabled>
-                Choose…
+                Choose...
               </option>
               <option value="delete">Delete (soft)</option>
               <option value="restore">Restore</option>
               <option value="approve">Approve</option>
-              <option value="split">Split into new thread…</option>
+              <option value="split">Split into new thread...</option>
               <option value="purge">Purge permanently (admins, deleted posts only)</option>
             </select>
           </div>

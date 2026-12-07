@@ -22,7 +22,7 @@ async function reportTarget(ctx: Ctx, viewer: Viewer, access: ForumAccess, type:
   if (type === "post") {
     const r = await ctx.db.select({ post: posts, thread: threads }).from(posts).innerJoin(threads, eq(threads.id, posts.threadId)).where(eq(posts.id, id)).get();
     if (!r || r.post.status === "deleted" || r.post.status === HELD || !access.get(r.thread.forumId).canRead) throw new NotFoundError("Post not found.");
-    return { label: `Post in “${r.thread.title}”`, ownerId: r.post.userId };
+    return { label: `Post in "${r.thread.title}"`, ownerId: r.post.userId };
   }
   if (type === "user") {
     const u = await ctx.db.select().from(users).where(eq(users.id, id)).get();
@@ -106,7 +106,7 @@ export async function listReports(ctx: Ctx, viewer: Viewer, access: ForumAccess,
       if (p && p.post.status === HELD)
         target = { label: "Post escalated to administrators (child safety)", link: null, excerpt: "", ownerId: p.post.userId, ownerName: names.get(p.post.userId) ?? null, status: HELD };
       else if (p && access.get(p.forumId).canView)
-        target = { label: `Post in “${p.title}”`, link: `/post/${p.post.id}`, excerpt: p.post.content.slice(0, 500), ownerId: p.post.userId, ownerName: names.get(p.post.userId) ?? null, status: p.post.status };
+        target = { label: `Post in "${p.title}"`, link: `/post/${p.post.id}`, excerpt: p.post.content.slice(0, 500), ownerId: p.post.userId, ownerName: names.get(p.post.userId) ?? null, status: p.post.status };
     } else if (r.targetType === "user") {
       target = { label: "Member profile", link: `/user/${r.targetId}`, excerpt: "", ownerId: r.targetId, ownerName: names.get(r.targetId) ?? null };
     } else {
